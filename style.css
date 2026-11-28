@@ -112,6 +112,7 @@ code { font: 0.9em ui-monospace, Consolas, monospace; color: var(--teal-hi); ove
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px 64px;
   padding: 48px 0 56px; border-top: 1px solid var(--line);
 }
+.badge { display: inline-block; margin: 0 0 14px; padding: 3px 12px; border-radius: 999px; background: rgba(78, 156, 148, 0.16); color: var(--teal-hi); border: 1px solid rgba(124, 195, 186, 0.45); font-size: 0.85rem; font-weight: 600; }
 .tool h3 { font-size: clamp(2.8rem, 7vw, 5.5rem); letter-spacing: -0.045em; }
 .tag { margin: 14px 0 0; font-size: 1.2rem; color: #C9D5D4; max-width: 26rem; }
 .tool-body { max-width: 38rem; }

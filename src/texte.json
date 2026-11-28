@@ -6,6 +6,7 @@
   },
 
   "en": {
+    "free": "Free",
     "title_index": "Liofree – Free Windows tools for backup and bug reports",
     "desc_index": "Small, free Windows tools that do one job and stay out of your way: Syncie backs up folders, Buggie writes Android bug reports. No accounts, no tracking.",
     "title_privacy": "Privacy policy – Liofree",
@@ -61,6 +62,7 @@
   },
 
   "de": {
+    "free": "Gratis",
     "title_index": "Liofree – Kostenlose Windows-Tools für Backup und Bugreports",
     "desc_index": "Kleine, kostenlose Windows-Werkzeuge, die eine Aufgabe erledigen und dann Ruhe geben: Syncie sichert Ordner, Buggie schreibt Android-Fehlerberichte. Ohne Konto, ohne Tracking.",
     "title_privacy": "Datenschutzerklärung – Liofree",
@@ -116,6 +118,7 @@
   },
 
   "es": {
+    "free": "Gratis",
     "title_index": "Liofree – Herramientas gratis para Windows: copias y errores",
     "desc_index": "Herramientas pequeñas y gratuitas para Windows que hacen una sola cosa y no molestan: Syncie hace copias de tus carpetas, Buggie redacta informes de errores de Android. Sin cuentas, sin rastreo.",
     "title_privacy": "Política de privacidad – Liofree",
