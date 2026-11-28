@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+</head>
+<body>
+{{> header}}
+<main id="main">
+  <section class="hero">
+    <div class="feed" aria-hidden="true">
+      <div class="col" data-feed="syncie"></div>
+      <div class="col" data-feed="buggie"></div>
+      <div class="col" data-feed="speechpilot"></div>
+    </div>
+    <div class="hero-in">
+      <h1>Quiet tools<i>.</i><br>Real impact<i>.</i></h1>
+      <p class="lead">{{hero_lead}}</p>
+      <p class="cta">
+        <a class="btn" href="#tools">{{hero_cta}}</a>
+        <a class="btn ghost" href="https://ko-fi.com/liofree" rel="noopener">{{hero_kofi}}</a>
+      </p>
+    </div>
+    <ul class="facts">
+      <li><b>0</b>{{fact_tracker}}</li>
+      <li><b>0</b>{{fact_accounts}}</li>
+      <li><b>3</b>{{fact_langs}}</li>
+      <li><b>MIT</b>{{fact_license}}</li>
+    </ul>
+    <button class="pause" type="button" aria-pressed="false" data-pause="{{pause}}" data-play="{{play}}">{{pause}}</button>
+  </section>
+
+  <section id="tools" class="tools" aria-labelledby="tools-h">
+    <h2 id="tools-h">{{tools_h}}</h2>
+
+    <article class="tool">
+      <header>
+        <h3>Syncie</h3>
+        <p class="tag">{{syncie_tag}}</p>
+      </header>
+      <div class="tool-body">
+        <p>{{syncie_text}}</p>
+        <ul>{{syncie_points}}</ul>
+        <p class="meta">{{syncie_meta}}</p>
+        <p class="cta">
+          <a class="btn" href="https://github.com/Liofree/Syncie/releases/latest" rel="noopener">{{download}}</a>
+          <a class="btn ghost" href="https://github.com/Liofree/Syncie" rel="noopener">{{source}}</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="tool">
+      <header>
+        <h3>Buggie</h3>
+        <p class="tag">{{buggie_tag}}</p>
+      </header>
+      <div class="tool-body">
+        <p>{{buggie_text}}</p>
+        <ul>{{buggie_points}}</ul>
+        <p class="meta">{{buggie_meta}}</p>
+        <p class="cta">
+          <a class="btn" href="https://github.com/Liofree/Buggie/releases/latest" rel="noopener">{{download}}</a>
+          <a class="btn ghost" href="https://github.com/Liofree/Buggie" rel="noopener">{{source}}</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="tool">
+      <header>
+        <h3>SpeechPilot</h3>
+        <p class="tag">{{sp_tag}}</p>
+      </header>
+      <div class="tool-body">
+        <p>{{sp_text}}</p>
+        <ul>{{sp_points}}</ul>
+        <p class="meta">{{sp_meta}}</p>
+        <p class="cta">
+          <a class="btn" href="https://speechpilot.vip{{sp_path}}" rel="noopener">{{sp_cta}}</a>
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <section class="ways" aria-labelledby="ways-h">
+    <h2 id="ways-h">{{ways_h}}</h2>
+    <dl>
+      <div><dt>{{way1_t}}</dt><dd>{{way1_d}}</dd></div>
+      <div><dt>{{way2_t}}</dt><dd>{{way2_d}}</dd></div>
+      <div><dt>{{way3_t}}</dt><dd>{{way3_d}}</dd></div>
+    </dl>
+  </section>
+
+  <section class="kofi">
+    <h2>{{kofi_h}}</h2>
+    <p>{{kofi_text}}</p>
+    <p><a class="btn" href="https://ko-fi.com/liofree" rel="noopener">{{kofi_cta}}</a></p>
+  </section>
+</main>
+{{> footer}}
+<script src="/feed.js" defer></script>
+</body>
+</html>

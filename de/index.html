@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Liofree – Quiet tools. Real impact.</title>
+<meta name="description" content="Kleine, kostenlose Windows-Werkzeuge, die eine Aufgabe erledigen und dann Ruhe geben: Syncie sichert Ordner, Buggie schreibt Android-Fehlerberichte. Ohne Konto, ohne Tracking.">
+<link rel="canonical" href="https://liofree.com/de/">
+<link rel="alternate" hreflang="en" href="https://liofree.com/">
+<link rel="alternate" hreflang="de" href="https://liofree.com/de/">
+<link rel="alternate" hreflang="es" href="https://liofree.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://liofree.com/">
+<meta property="og:title" content="Liofree – Quiet tools. Real impact.">
+<meta property="og:description" content="Kleine, kostenlose Windows-Werkzeuge, die eine Aufgabe erledigen und dann Ruhe geben: Syncie sichert Ordner, Buggie schreibt Android-Fehlerberichte. Ohne Konto, ohne Tracking.">
+<meta property="og:image" content="https://liofree.com/og.png">
+<meta property="og:url" content="https://liofree.com/de/">
+<meta name="theme-color" content="#1F2A30">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="nav">
+  <a class="brand" href="/de/" aria-label="Liofree – Startseite">
+    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M36,26V70H58"/><circle cx="71" cy="70" r="6"/></svg>
+    <span>liofree</span>
+  </a>
+  <nav aria-label="Hauptmenü">
+    <a href="/de/#tools">Werkzeuge</a>
+    <a href="https://ko-fi.com/liofree" rel="noopener">Ko-fi</a>
+    <span class="langs"><a href="/" hreflang="en" lang="en">EN</a><a href="/de/" hreflang="de" lang="de" aria-current="true">DE</a><a href="/es/" hreflang="es" lang="es">ES</a></span>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="feed" aria-hidden="true">
+      <div class="col" data-feed="syncie"></div>
+      <div class="col" data-feed="buggie"></div>
+      <div class="col" data-feed="speechpilot"></div>
+    </div>
+    <div class="hero-in">
+      <h1>Quiet tools<i>.</i><br>Real impact<i>.</i></h1>
+      <p class="lead">Kleine Windows-Werkzeuge, die eine Aufgabe gut erledigen und dann Ruhe geben. Kostenlos, quelloffen, und nichts verlässt deinen Computer, was du nicht selbst losschickst.</p>
+      <p class="cta">
+        <a class="btn" href="#tools">Zu den Werkzeugen</a>
+        <a class="btn ghost" href="https://ko-fi.com/liofree" rel="noopener">Auf Ko-fi unterstützen</a>
+      </p>
+    </div>
+    <ul class="facts">
+      <li><b>0</b>Tracker</li>
+      <li><b>0</b>Konten nötig</li>
+      <li><b>3</b>Sprachen: DE, EN, ES</li>
+      <li><b>MIT</b>Open-Source-Lizenz</li>
+    </ul>
+    <button class="pause" type="button" aria-pressed="false" data-pause="Animation anhalten" data-play="Animation abspielen">Animation anhalten</button>
+  </section>
+
+  <section id="tools" class="tools" aria-labelledby="tools-h">
+    <h2 id="tools-h">Die Werkzeuge</h2>
+
+    <article class="tool">
+      <header>
+        <h3>Syncie</h3>
+        <p class="tag">Sichert deine Ordner auf Google Drive oder einen USB-Stick.</p>
+      </header>
+      <div class="tool-body">
+        <p>Ordner wählen, Ziel wählen, Uhrzeit wählen. Syncie läuft von selbst und meldet sich nur, wenn du gebraucht wirst.</p>
+        <ul><li>Spiegelt deine Ordner, mit Papierkorb: Gelöschtes bleibt 1 bis 12 Monate erhalten</li><li>Einweg je Ordner: Was du lokal löschst, bleibt in der Sicherung</li><li>Läuft nach Zeitplan über die Windows-Aufgabenplanung</li><li>Protokolliert jeden Lauf und nennt gesperrte Dateien</li></ul>
+        <p class="meta">Windows 10 und 11 · Version 0.4.0 · Deutsch, Englisch, Spanisch</p>
+        <p class="cta">
+          <a class="btn" href="https://github.com/Liofree/Syncie/releases/latest" rel="noopener">Für Windows laden</a>
+          <a class="btn ghost" href="https://github.com/Liofree/Syncie" rel="noopener">Quellcode</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="tool">
+      <header>
+        <h3>Buggie</h3>
+        <p class="tag">Schreibt Android-Fehlerberichte, während du testest.</p>
+      </header>
+      <div class="tool-body">
+        <p>Handy per USB oder WLAN verbinden, mit einem Klick festhalten, was du brauchst, und einen Bericht bekommen, in dem die Gerätedaten schon stehen.</p>
+        <ul><li>Logcat, Screenshots und Bildschirmaufnahmen in einem Ordner je Testlauf</li><li>Modell, Android-Version, Sicherheitspatch und App-Version werden selbst ausgelesen</li><li>Berichtsvorlage mit Schritten, erwartetem und tatsächlichem Ergebnis, fertig zum Einfügen</li></ul>
+        <p class="meta">Windows 10 und 11 · Version 1.0.0 · eine Datei, keine Installation</p>
+        <p class="cta">
+          <a class="btn" href="https://github.com/Liofree/Buggie/releases/latest" rel="noopener">Für Windows laden</a>
+          <a class="btn ghost" href="https://github.com/Liofree/Buggie" rel="noopener">Quellcode</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="tool">
+      <header>
+        <h3>SpeechPilot</h3>
+        <p class="tag">Diktat und Textbausteine für Chrome.</p>
+      </header>
+      <div class="tool-body">
+        <p>In jedes Textfeld sprechen statt tippen und gespeicherte Antworten per Kürzel einfügen. Gemacht für Chat, Support und virtuelle Assistenz.</p>
+        <ul><li>Diktat mit gesprochenen Satzzeichen in 69 Sprachen</li><li>Vorlagen, Emojis und Ersetzungen per Kürzel</li><li>Diktieren ist kostenlos, Vorlagen und Profile gibt es mit Lizenz</li></ul>
+        <p class="meta">Chrome-Erweiterung · eigene Website</p>
+        <p class="cta">
+          <a class="btn" href="https://speechpilot.vip/" rel="noopener">Zu speechpilot.vip</a>
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <section class="ways" aria-labelledby="ways-h">
+    <h2 id="ways-h">So entstehen die Werkzeuge</h2>
+    <dl>
+      <div><dt>Deine Daten bleiben bei dir</dt><dd>Die Werkzeuge laufen auf deinem Computer. Es gibt keinen Liofree-Server, kein Konto und keine Telemetrie.</dd></div>
+      <div><dt>Eine Aufgabe je Werkzeug</dt><dd>Jedes Werkzeug löst ein Problem und lässt weg, was dafür nicht nötig ist.</dd></div>
+      <div><dt>Offen und kostenlos</dt><dd>Die Windows-Werkzeuge sind kostenlos unter MIT-Lizenz. Der Quellcode liegt auf GitHub.</dd></div>
+    </dl>
+  </section>
+
+  <section class="kofi">
+    <h2>Damit die Werkzeuge kostenlos bleiben</h2>
+    <p>Hinter Liofree steht eine Person, die kleine Werkzeuge baut. Wenn dir Syncie oder Buggie Zeit spart, bezahlt ein Kaffee auf Ko-fi das nächste Update.</p>
+    <p><a class="btn" href="https://ko-fi.com/liofree" rel="noopener">Einen Kaffee auf Ko-fi spendieren</a></p>
+  </section>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <p class="foot-slogan">Quiet tools. Real impact.</p>
+    <nav aria-label="Rechtliches und Links">
+      <a href="/de/privacy/">Datenschutz</a>
+      <a href="/de/imprint/">Impressum</a>
+      <a href="https://github.com/Liofree" rel="noopener">GitHub</a>
+      <a href="https://ko-fi.com/liofree" rel="noopener">Ko-fi</a>
+    </nav>
+    <p class="foot-copy">© 2026 Liofree Software</p>
+  </div>
+</footer>
+
+<script src="/feed.js" defer></script>
+</body>
+</html>
