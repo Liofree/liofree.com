@@ -148,6 +148,9 @@ code { font: 0.9em ui-monospace, Consolas, monospace; color: var(--teal-hi); ove
 .doc h1 { font-size: clamp(2.4rem, 6vw, 4rem); letter-spacing: -0.04em; }
 .doc h2 { font-size: 1.35rem; margin: 2.2em 0 0.4em; letter-spacing: -0.015em; }
 .doc h3 { font-size: 1.1rem; margin: 1.4em 0 0.3em; }
+.doc figure { margin: 28px 0; }
+.doc img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.doc figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
 .doc .stand { color: var(--muted); }
 .doc li { margin: 0.5em 0; }
 
