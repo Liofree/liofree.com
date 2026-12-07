@@ -11,7 +11,8 @@ R = pathlib.Path(__file__).parent
 SRC = R / "src"
 LANGS = {"en": "", "de": "de/", "es": "es/"}
 PAGES = {"index": "", "privacy": "privacy/", "imprint": "imprint/", "blog": "blog/",
-         "blog_turn_off_ai": "blog/turn-off-ai/", "blog_google_without_ai": "blog/google-without-ai/"}
+         "blog_turn_off_ai": "blog/turn-off-ai/", "blog_google_without_ai": "blog/google-without-ai/",
+         "tools": "tools/", "tools_syncie": "tools/syncie/", "tools_buggie": "tools/buggie/"}
 
 
 def render(html, t):
