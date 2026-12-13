@@ -153,6 +153,11 @@ code { font: 0.9em ui-monospace, Consolas, monospace; color: var(--teal-hi); ove
 .doc figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
 .doc .stand { color: var(--muted); }
 .doc li { margin: 0.5em 0; }
+.doc table { border-collapse: collapse; margin: 20px 0; width: 100%; }
+.doc th, .doc td { border-bottom: 1px solid var(--line); padding: 8px 12px 8px 0; text-align: left; vertical-align: top; }
+.doc th { color: var(--muted); font-weight: 600; }
+.doc td + td, .doc th + th { text-align: right; }
+.doc td + td { white-space: nowrap; }
 
 /* Werkzeugnamen fahren beim Scrollen herein (nur wo der Browser es kann) */
 @supports (animation-timeline: view()) {

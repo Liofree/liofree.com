@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>MCP tool bloat: how my AI got 5x pricier – Liofree</title>
+<meta name="description" content="43 Google tools via MCP, 70,000 tokens per request: how my voice assistant became five times more expensive, and how I cut the cost per turn by 85%.">
+<link rel="canonical" href="https://liofree.com/blog/mcp-token-trap/">
+<link rel="alternate" hreflang="en" href="https://liofree.com/blog/mcp-token-trap/">
+<link rel="alternate" hreflang="de" href="https://liofree.com/de/blog/mcp-token-trap/">
+<link rel="alternate" hreflang="es" href="https://liofree.com/es/blog/mcp-token-trap/">
+<link rel="alternate" hreflang="x-default" href="https://liofree.com/blog/mcp-token-trap/">
+<meta property="og:title" content="MCP tool bloat: how my AI got 5x pricier – Liofree">
+<meta property="og:description" content="43 Google tools via MCP, 70,000 tokens per request: how my voice assistant became five times more expensive, and how I cut the cost per turn by 85%.">
+<meta property="og:image" content="https://liofree.com/og.png">
+<meta property="og:url" content="https://liofree.com/blog/mcp-token-trap/">
+<meta name="theme-color" content="#1F2A30">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="/" aria-label="Liofree – home">
+    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M36,26V70H58"/><circle cx="71" cy="70" r="6"/></svg>
+    <span>liofree</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="/tools/">Tools</a>
+    <a href="/blog/">Blog</a>
+    <a href="https://ko-fi.com/liofree" rel="noopener">Ko-fi</a>
+    <span class="langs"><a href="/blog/mcp-token-trap/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/de/blog/mcp-token-trap/" hreflang="de" lang="de">DE</a><a href="/es/blog/mcp-token-trap/" hreflang="es" lang="es">ES</a></span>
+  </nav>
+</header>
+
+<main id="main" class="doc">
+  <h1>How 43 Google tools made my AI assistant five times more expensive</h1>
+  <p class='stand'>Updated: December 2026.</p><p>My voice assistant LUNA reads mail, adds calendar events and finds files. In early December I switched it to Google's new MCP interface. Everything worked right away, except the bill: the daily cost went from about $0.16 to about $0.80. No bug in the code, no endless loop. The cause was the tool descriptions.</p><figure><img src='/img/mcp-tageskosten.webp' width='1142' height='410' alt='Daily cost: the Haiku share jumps from December 9' loading='lazy'><figcaption>Daily cost in the Claude Console (German interface). Orange is Claude Haiku 5.5, which LUNA mostly runs on: from December 9, with the full Google MCP, that share jumps.</figcaption></figure><h2>What happened</h2><p>Since December 8, LUNA has been connected to Google's MCP with seven services, fully from December 9. Every MCP server announces its tools with a name, a description and an input schema. For Google that was 43 tools.</p><p>These descriptions are sent with <b>every</b> request to the language model, even when I only ask “What time is it?”. The model needs to know what it is allowed to call.</p><table><tr><th></th><th>Tokens per turn</th></tr><tr><td>Descriptions of the 43 Google tools</td><td>about 70,000</td></tr><tr><td>Whole turn with conversation and system prompt</td><td>about 107,000</td></tr></table><h2>Why 100,000 is the number that hurts</h2><p>LUNA mostly runs on the small model Claude Haiku 5.5; only hard tasks go to a larger model. On most Claude models a token costs the same no matter how long the request is. Haiku 5.5, however, has two price tiers (<a href='https://platform.claude.com/docs/en/about-claude/pricing'>official pricing</a>):</p><table><tr><th>Claude Haiku 5.5</th><th>Input per 1M tokens</th><th>Output per 1M tokens</th></tr><tr><td>Request up to 100,000 tokens</td><td>$0.10</td><td>$0.50</td></tr><tr><td>Request over 100,000 tokens</td><td>$0.50</td><td>$2.50</td></tr></table><p>The threshold applies per request, and then the <b>whole</b> request is billed at the higher price, cached parts included. At 107,000 tokens every turn was just over it: five times the price for every token, only because of tools I don't use on most days.</p><p>The larger models don't have this tier. There the extra 70,000 tokens “only” cost their normal price, but on every single turn.</p><h2>The fix: show fewer tools</h2><p>I checked which tools LUNA actually calls:</p><ul><li><b>26 tools hidden</b>: rarely used and with long descriptions, for example editing documents, spreadsheets and the big Drive functions.</li><li><b>17 tools kept</b>: mail, calendar, tasks, contact search, Drive search.</li></ul><table><tr><th>Step</th><th>Tokens per turn</th></tr><tr><td>Before, all 43 Google tools</td><td>about 107,000</td></tr><tr><td>26 tools hidden</td><td>about 74,000</td></tr><tr><td>Also removed a second MCP server (social media scheduling) from the conversation</td><td>about 65,800</td></tr></table><figure><img src='/img/mcp-token-en.webp' width='1200' height='520' alt='Tokens per turn before and after hiding tools, with the 100,000-token threshold' loading='lazy'></figure><p>Every turn is now clearly below 100,000 tokens again. The cost per turn dropped by about 85%: fewer tokens <b>and</b> the low price again.</p><h2>What I added on top</h2><ul><li><b>A log warning</b>: as soon as a single call goes over 100,000 tokens, LUNA writes a warning. The next time a new tool pushes it over, I see it right away and not on the bill.</li><li><b>Check for side effects</b>: after the change, an external calendar was no longer read. That is fixed now. Lesson: after hiding tools, test your most important workflows once.</li></ul><h2>What you can take away</h2><ol><li><b>MCP tools cost you on every request</b>, not only when they are called. Every connected server makes the request bigger.</li><li><b>Check your model's price tiers.</b> Where there is a threshold, one token too many decides the price of the whole request.</li><li><b>Only offer the tools you need.</b> Hide the rest or load it on demand.</li><li><b>Add a warning threshold.</b> A log line costs nothing; an unnoticed fivefold increase does.</li></ol><p>Liofree builds <a href='/tools/'>tools that work without AI</a> and uses AI only where it pays off. This case shows why it's worth looking closely at both.</p>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <p class="foot-slogan">Quiet tools. Real impact.</p>
+    <nav aria-label="Legal and links">
+      <a href="/privacy/">Privacy policy</a>
+      <a href="/imprint/">Legal notice</a>
+      <a href="https://github.com/Liofree" rel="noopener">GitHub</a>
+      <a href="https://ko-fi.com/liofree" rel="noopener">Ko-fi</a>
+    </nav>
+    <p class="foot-copy">© 2026 Liofree Software</p>
+  </div>
+</footer>
+
+</body>
+</html>
