@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'; connect-src https://liste.liofree.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>The Agent sin Name – un asistente que recibe su nombre de ti</title>
+<meta name="description" content="Un asistente para tu PC con Windows que llega sin nombre. Tú le pones uno. Apúntate a la lista de espera y te avisamos cuando esté listo.">
+<link rel="canonical" href="https://liofree.com/es/agent/">
+<link rel="alternate" hreflang="en" href="https://liofree.com/agent/">
+<link rel="alternate" hreflang="de" href="https://liofree.com/de/agent/">
+<link rel="alternate" hreflang="es" href="https://liofree.com/es/agent/">
+<link rel="alternate" hreflang="x-default" href="https://liofree.com/agent/">
+<meta property="og:title" content="The Agent sin Name – un asistente que recibe su nombre de ti">
+<meta property="og:description" content="Un asistente para tu PC con Windows que llega sin nombre. Tú le pones uno. Apúntate a la lista de espera y te avisamos cuando esté listo.">
+<meta property="og:image" content="https://liofree.com/img/agent-og.jpg">
+<meta property="og:url" content="https://liofree.com/es/agent/">
+<meta name="theme-color" content="#1F2A30">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+
+<link rel="stylesheet" href="/agent.css">
+</head>
+<body class="agent">
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="nav">
+  <a class="brand" href="/es/" aria-label="Liofree – inicio">
+    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M36,26V70H58"/><circle cx="71" cy="70" r="6"/></svg>
+    <span>liofree</span>
+  </a>
+  <nav aria-label="Principal">
+    <a href="/es/tools/">Herramientas</a>
+    <a href="/es/blog/">Blog</a>
+    <a href="https://ko-fi.com/liofree" rel="noopener">Ko-fi</a>
+    <span class="langs"><a href="/agent/" hreflang="en" lang="en">EN</a><a href="/de/agent/" hreflang="de" lang="de">DE</a><a href="/es/agent/" hreflang="es" lang="es" aria-current="true">ES</a></span>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="a-hero">
+    <div class="orb" aria-hidden="true"><i class="ring"></i><i class="kern"></i></div>
+    <h1>The Agent <span id="a-name" data-leer="sin Name">sin Name</span></h1>
+    <p class="slogan" lang="en">Nameless Horizons – nothing is impossible</p>
+    <form class="taufe" id="taufe">
+      <label for="a-wunsch">¿Cómo me vas a llamar?</label>
+      <input id="a-wunsch" type="text" maxlength="18" autocomplete="off" autocapitalize="words" spellcheck="false">
+      <p id="a-echo" aria-live="polite" data-leer="Estoy despierto. Nadie me ha dicho cómo me llamo." data-voll="%s. Me gusta. Recuérdalo hasta que esté listo.">Estoy despierto. Nadie me ha dicho cómo me llamo.</p>
+    </form>
+    <p class="a-cta"><a class="btn" href="#liste">Unirme a la lista de espera</a></p>
+  </section>
+
+  <section class="a-was" aria-labelledby="was-h">
+    <h2 id="was-h">Un asistente que te pertenece</h2>
+    <div><p>The Agent sin Name es un asistente para tu PC con Windows. Llega sin nombre y tú le pones uno al configurarlo.</p><p>Se ocupa de tu correo, calendario, tareas y contactos, pone temporizadores y busca en la web. Puedes escribirle o hablar con él.</p><p>También eliges la IA con la que piensa: un proveedor que ya uses o un modelo que funcione en tu propio ordenador.</p><p>Todavía está en construcción. En una serie de vídeos cortos, el agente cuenta su propia historia.</p></div>
+  </section>
+
+  <section class="a-liste" id="liste" aria-labelledby="liste-h">
+    <h2 id="liste-h">Entérate cuando despierte</h2>
+    <div class="a-feld">
+      <p id="a-intro">Déjanos tu correo electrónico. Te escribimos cuando el agente esté listo y cuando haya novedades de verdad por el camino.</p>
+      <form id="eintrag" novalidate data-api="https://liste.liofree.com" hidden>
+        <label for="a-mail">Tu correo electrónico</label>
+        <input id="a-mail" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="a-status">
+        <p class="leer" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></p>
+        <label class="ja"><input id="a-ja" name="consent" type="checkbox" required aria-describedby="a-status"><span>Sí, Liofree puede enviarme por correo novedades sobre The Agent sin Name. Puedo retirar este permiso cuando quiera, con el enlace de cada mensaje. Más información en la <a href='/es/privacy/#agent'>política de privacidad</a>.</span></label>
+        <button class="btn" type="submit">Unirme a la lista de espera</button>
+      </form>
+      <div id="antwort" hidden><button class="btn" type="button" data-confirm="Confirmar mi plaza" data-leave="Borrar mi dirección"></button></div>
+      <p id="a-status" role="status"
+        data-busy="Un momento…" data-sent="Ya casi está. Te hemos enviado un correo. Abre el enlace y confirma tu plaza." data-confirmed="Estás en la lista. Te escribiremos cuando el agente esté listo." data-left="Hemos borrado tu dirección de la lista."
+        data-email="Escribe una dirección de correo completa, por ejemplo nombre@example.com." data-consent="Marca la casilla para que podamos escribirte." data-later="Demasiados intentos. Mira en tu bandeja de entrada y en spam, o prueba de nuevo dentro de una hora." data-link="Este enlace ha caducado o está incompleto. Escribe otra vez tu dirección para recibir uno nuevo, o escribe a contact@liofree.com."
+        data-fail="No ha funcionado. Prueba de nuevo en un momento o escribe a contact@liofree.com." data-askconfirm="Un clic y estás en la lista de espera." data-askleave="Un clic y borramos tu dirección de la lista de espera."></p>
+      <noscript><p>El formulario necesita JavaScript. También puedes escribir a <a href='mailto:contact@liofree.com'>contact@liofree.com</a> y te apuntamos a mano.</p></noscript>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <p class="foot-slogan">Quiet tools. Real impact.</p>
+    <nav aria-label="Legal y enlaces">
+      <a href="/es/privacy/">Privacidad</a>
+      <a href="/es/imprint/">Aviso legal</a>
+      <a href="https://github.com/Liofree" rel="noopener">GitHub</a>
+      <a href="https://ko-fi.com/liofree" rel="noopener">Ko-fi</a>
+    </nav>
+    <p class="foot-copy">© 2026 Liofree Software</p>
+  </div>
+</footer>
+
+<script src="/agent.js" defer></script>
+</body>
+</html>

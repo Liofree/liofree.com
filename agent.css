@@ -1,0 +1,56 @@
+/* The Agent sin Name: Farben aus Banner B (Nachtschwarz, Eisblau, Bernstein) */
+.agent {
+  --bg: #04070C; --deep: #020408; --line: #1E2C38;
+  --text: #EEF3F8; --muted: #93A6B5;
+  --teal: #D08A45; --teal-hi: #E9B073; --eis: #8CCBE6;
+}
+.agent .mark circle { fill: var(--teal); }
+.agent a { color: var(--teal-hi); }
+.agent .nav nav a, .agent .foot nav a { color: var(--muted); }
+.agent .nav nav a:hover, .agent .nav nav a[aria-current], .agent .foot nav a:hover, .agent .brand { color: var(--text); }
+.agent a.btn, .agent .btn { color: #120A03; font: inherit; font-weight: 600; cursor: pointer; }
+.agent .btn:disabled { opacity: 0.55; cursor: default; }
+
+.a-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100svh; padding: 110px var(--pad) 56px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  background: radial-gradient(circle at 50% 46%, #0A1420, var(--bg) 62%);
+}
+.orb { position: absolute; z-index: -1; left: 50%; top: 46%; width: min(112vw, 92svh, 900px); aspect-ratio: 1; transform: translate(-50%, -50%); opacity: 0.5; }
+.orb i { position: absolute; inset: 0; background: url("/img/agent-orb.webp") center / cover; }
+.orb .ring { mask-image: radial-gradient(circle closest-side, transparent 64.5%, #000 65.5%, #000 88%, transparent 100%); animation: dreh 240s linear infinite; }
+.orb .kern { mask-image: radial-gradient(circle closest-side, #000 64.5%, transparent 65.5%); }
+@keyframes dreh { to { transform: rotate(360deg); } }
+
+.a-hero h1 { font-size: clamp(2.7rem, 9.4vw, 7.4rem); letter-spacing: -0.045em; line-height: 0.98; text-shadow: 0 2px 40px rgba(2, 4, 8, 0.85); overflow-wrap: anywhere; }
+.slogan { margin: 18px 0 0; color: var(--teal-hi); font-size: clamp(1.05rem, 2.2vw, 1.5rem); font-weight: 300; text-shadow: 0 1px 14px #020408; }
+.taufe { margin: clamp(40px, 8vh, 84px) 0 0; width: min(100%, 25rem); }
+.taufe label { display: block; font-size: 1.1rem; text-shadow: 0 1px 14px #020408; }
+.taufe input {
+  width: 100%; margin: 10px 0 0; padding: 8px 4px; text-align: center;
+  font: 500 1.7rem/1.3 "Onest", system-ui, sans-serif; letter-spacing: -0.02em;
+  color: var(--text); caret-color: var(--teal-hi); background: rgba(2, 4, 8, 0.6);
+  border: 0; border-bottom: 2px solid var(--eis); border-radius: 6px 6px 0 0;
+}
+.taufe p { margin: 12px 0 0; min-height: 3.2em; color: #C4D3DE; text-shadow: 0 1px 14px #020408; }
+.a-cta { margin: 14px 0 0; }
+
+.a-was, .a-liste { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px 64px; max-width: 84rem; margin: 0 auto; padding: clamp(64px, 10vw, 120px) var(--pad) 0; }
+.a-liste { padding-bottom: clamp(72px, 12vw, 140px); scroll-margin-top: 0; }
+.a-was h2, .a-liste h2 { font-size: clamp(2rem, 4.5vw, 3.4rem); letter-spacing: -0.035em; }
+.a-was p, .a-feld > p { margin: 0 0 1.1em; max-width: 38rem; color: #C4D3DE; font-size: 1.1rem; }
+.a-feld form { max-width: 30rem; }
+.a-feld label { display: block; font-weight: 600; }
+.a-feld input[type="email"] { width: 100%; margin: 8px 0 18px; padding: 13px 16px; font: inherit; color: var(--text); background: #0A121B; border: 1px solid #4B6475; border-radius: 10px; }
+.a-feld input[aria-invalid="true"] { border-color: #F0A08A; outline-color: #F0A08A; }
+.a-feld .ja { display: flex; gap: 12px; align-items: flex-start; font-weight: 400; font-size: 0.95rem; color: #C4D3DE; margin-bottom: 22px; }
+.a-feld .ja input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--teal); }
+.leer { position: absolute; left: -9999px; }
+#a-status { margin: 18px 0 0; min-height: 1.6em; color: var(--text); }
+#a-status.fehler { color: #F5B5A3; }
+.agent h1, .agent h2, .taufe p { text-wrap: balance; }
+.agent [hidden] { display: none; }
+
+@media (max-width: 860px) { .a-was, .a-liste { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .orb .ring { animation: none; } }

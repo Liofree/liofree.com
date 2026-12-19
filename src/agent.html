@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+<link rel="stylesheet" href="/agent.css">
+</head>
+<body class="agent">
+{{> header}}
+<main id="main">
+  <section class="a-hero">
+    <div class="orb" aria-hidden="true"><i class="ring"></i><i class="kern"></i></div>
+    <h1>The Agent <span id="a-name" data-leer="sin Name">sin Name</span></h1>
+    <p class="slogan" lang="en">Nameless Horizons – nothing is impossible</p>
+    <form class="taufe" id="taufe">
+      <label for="a-wunsch">{{agent_ask}}</label>
+      <input id="a-wunsch" type="text" maxlength="18" autocomplete="off" autocapitalize="words" spellcheck="false">
+      <p id="a-echo" aria-live="polite" data-leer="{{agent_echo0}}" data-voll="{{agent_echo1}}">{{agent_echo0}}</p>
+    </form>
+    <p class="a-cta"><a class="btn" href="#liste">{{agent_cta}}</a></p>
+  </section>
+
+  <section class="a-was" aria-labelledby="was-h">
+    <h2 id="was-h">{{agent_what_h}}</h2>
+    <div>{{agent_what}}</div>
+  </section>
+
+  <section class="a-liste" id="liste" aria-labelledby="liste-h">
+    <h2 id="liste-h">{{agent_list_h}}</h2>
+    <div class="a-feld">
+      <p id="a-intro">{{agent_list_p}}</p>
+      <form id="eintrag" novalidate data-api="https://liste.liofree.com" hidden>
+        <label for="a-mail">{{agent_mail}}</label>
+        <input id="a-mail" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="a-status">
+        <p class="leer" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></p>
+        <label class="ja"><input id="a-ja" name="consent" type="checkbox" required aria-describedby="a-status"><span>{{agent_consent}}</span></label>
+        <button class="btn" type="submit">{{agent_join}}</button>
+      </form>
+      <div id="antwort" hidden><button class="btn" type="button" data-confirm="{{agent_do_confirm}}" data-leave="{{agent_do_leave}}"></button></div>
+      <p id="a-status" role="status"
+        data-busy="{{agent_s_busy}}" data-sent="{{agent_s_sent}}" data-confirmed="{{agent_s_confirmed}}" data-left="{{agent_s_left}}"
+        data-email="{{agent_s_email}}" data-consent="{{agent_s_consent}}" data-later="{{agent_s_later}}" data-link="{{agent_s_link}}"
+        data-fail="{{agent_s_fail}}" data-askconfirm="{{agent_s_askconfirm}}" data-askleave="{{agent_s_askleave}}"></p>
+      <noscript><p>{{agent_noscript}}</p></noscript>
+    </div>
+  </section>
+</main>
+{{> footer}}
+<script src="/agent.js" defer></script>
+</body>
+</html>

@@ -13,7 +13,7 @@ LANGS = {"en": "", "de": "de/", "es": "es/"}
 PAGES = {"index": "", "privacy": "privacy/", "imprint": "imprint/", "blog": "blog/",
          "blog_turn_off_ai": "blog/turn-off-ai/", "blog_google_without_ai": "blog/google-without-ai/",
          "blog_mcp_token_trap": "blog/mcp-token-trap/",
-         "tools": "tools/", "tools_syncie": "tools/syncie/", "tools_buggie": "tools/buggie/"}
+         "agent": "agent/", "tools": "tools/", "tools_syncie": "tools/syncie/", "tools_buggie": "tools/buggie/"}
 
 
 def render(html, t):
@@ -34,6 +34,8 @@ def main():
             t["canonical"] = "https://liofree.com/" + pre + sub
             t["title"] = t[f"title_{name}"]
             t["description"] = t[f"desc_{name}"]
+            t["csp"] = "; connect-src https://liste.liofree.com" if name == "agent" else ""  # Warteliste
+            t["og"] = "img/agent-og.jpg" if name == "agent" else "og.png"
             tpl = SRC / f"{name}.html"
             if not tpl.exists():  # Blogseiten: gemeinsame Vorlage doc.html, Texte aus h1_/body_<seite>
                 tpl = SRC / "doc.html"
