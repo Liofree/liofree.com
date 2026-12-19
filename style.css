@@ -105,6 +105,23 @@ code { font: 0.9em ui-monospace, Consolas, monospace; color: var(--teal-hi); ove
 }
 .pause:hover { color: var(--text); }
 
+/* Hinweis auf The Agent sin Name, Farben wie /agent */
+.agent-band {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: clamp(56px, 8vw, 104px) var(--pad); background: #04070C;
+}
+.agent-band::before {
+  content: ""; position: absolute; z-index: -1; right: -4%; top: 50%;
+  width: clamp(380px, 46vw, 680px); aspect-ratio: 1; transform: translateY(-50%); opacity: 0.75;
+  background: url("/img/agent-orb.webp") center / cover;
+  mask-image: radial-gradient(circle closest-side, #000 80%, transparent 100%);
+}
+.agent-band > div { max-width: 36rem; }
+.agent-band h2 { font-size: clamp(2.4rem, 5.5vw, 4.4rem); letter-spacing: -0.04em; text-wrap: balance; }
+.agent-band p { margin: 20px 0 0; color: #D3DEE6; font-size: 1.15rem; }
+.agent-band .btn { background: #D08A45; border-color: #D08A45; color: #120A03; }
+.agent-band .btn:hover { background: #E9B073; border-color: #E9B073; }
+
 /* Werkzeuge */
 .tools, .ways, .kofi { padding: clamp(72px, 12vw, 140px) var(--pad) 0; }
 .tools > h2, .ways > h2 { font-size: clamp(1rem, 1.4vw, 1.15rem); font-weight: 500; letter-spacing: 0; color: var(--muted); margin-bottom: 24px; }
@@ -180,7 +197,15 @@ code { font: 0.9em ui-monospace, Consolas, monospace; color: var(--teal-hi); ove
   .facts { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 560px) {
-  .nav nav > a:first-child { display: none; }
+  .nav nav > a:first-child, .nav nav > .nur-breit { display: none; }
+  .agent-band::before { right: -45%; opacity: 0.4; }
   .pause { top: auto; bottom: 14px; }
   .hero { padding-bottom: 56px; }
+}
+@media (max-width: 400px) {
+  .nav { gap: 8px; padding-inline: 12px; }
+  .nav nav { gap: 9px; font-size: 0.85rem; }
+  .brand { gap: 5px; font-size: 1.1rem; }
+  .mark { width: 26px; height: 26px; }
+  .langs a { padding: 2px 5px; font-size: 0.75rem; }
 }

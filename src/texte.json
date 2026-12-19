@@ -6,6 +6,9 @@
   },
 
   "en": {
+    "nav_agent": "Agent",
+    "band_text": "An assistant for your Windows PC that arrives without a name. You give it one. It's still being built, and the waiting list is open.",
+    "band_cta": "Meet the agent",
     "title_agent": "The Agent sin Name – an assistant that gets its name from you",
     "desc_agent": "An assistant for your Windows PC that arrives without a name. You give it one. Join the waiting list and hear from us when it is ready.",
     "agent_ask": "What will you call me?",
@@ -120,6 +123,9 @@
   },
 
   "de": {
+    "nav_agent": "Agent",
+    "band_text": "Ein Assistent für deinen Windows-PC, der ohne Namen ankommt. Du gibst ihm einen. Noch wird er gebaut, die Warteliste ist offen.",
+    "band_cta": "Zum Agenten",
     "title_agent": "The Agent sin Name – ein Assistent, der seinen Namen von dir bekommt",
     "desc_agent": "Ein Assistent für deinen Windows-PC, der ohne Namen ankommt. Du gibst ihm einen. Trag dich in die Warteliste ein und erfahre, wenn er fertig ist.",
     "agent_ask": "Wie nennst du mich?",
@@ -234,6 +240,9 @@
   },
 
   "es": {
+    "nav_agent": "Agente",
+    "band_text": "Un asistente para tu PC con Windows que llega sin nombre. Tú le pones uno. Todavía está en construcción, y la lista de espera está abierta.",
+    "band_cta": "Conocer al agente",
     "title_agent": "The Agent sin Name – un asistente que recibe su nombre de ti",
     "desc_agent": "Un asistente para tu PC con Windows que llega sin nombre. Tú le pones uno. Apúntate a la lista de espera y te avisamos cuando esté listo.",
     "agent_ask": "¿Cómo me vas a llamar?",
