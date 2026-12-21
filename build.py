@@ -18,6 +18,7 @@ GUIDES = {
     "blog_google_without_ai": ("google-without-ai", "off", "2026-12-07"),
     "blog_ai_training_off": ("ai-training-off", "off", "2026-12-21"),
     "blog_mcp_token_trap": ("mcp-token-trap", "build", "2026-12-13"),
+    "blog_ai_or_script": ("ai-or-script", "biz", "2026-12-21"),
 }
 PAGES = {"index": "", "guides": "guides/",
          **{name: f"guides/{g[0]}/" for name, g in GUIDES.items()},
@@ -122,7 +123,7 @@ def llms(texte):
          "> " + text(t["hero_lead"]) + " Liofree publishes tested guides on turning AI off, building with AI and using "
          "AI in a small business, and makes small Windows tools that work without AI. Author: Benjamin Bertl. "
          "Every page also exists in German (/de/) and Spanish (/es/).", ""]
-    for rub in ("off", "build"):
+    for rub in ("off", "build", "biz"):
         z += [f"## Guides: {text(t['rub_' + rub])}", ""]
         z += [f"- [{text(t['h1_' + n])}]({SITE}guides/{g[0]}/): {t['desc_' + n]} Tested {g[2]}."
               for n, g in GUIDES.items() if g[1] == rub]

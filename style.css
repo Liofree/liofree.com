@@ -193,6 +193,8 @@ code { font: 0.9em ui-monospace, Consolas, monospace; color: var(--teal-hi); ove
 .doc th, .doc td { border-bottom: 1px solid var(--line); padding: 8px 12px 8px 0; text-align: left; vertical-align: top; }
 .doc th { color: var(--muted); font-weight: 600; }
 .doc td + td, .doc th + th { text-align: right; }
+.doc .worte td, .doc .worte th { text-align: left; white-space: normal; hyphens: auto; }
+@media (max-width: 560px) { .doc .worte { font-size: 14px; } }
 .doc td + td { white-space: nowrap; }
 
 /* Werkzeugnamen fahren beim Scrollen herein (nur wo der Browser es kann) */

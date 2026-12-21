@@ -12,6 +12,10 @@
 
 - [How 43 Google tools made my AI assistant five times more expensive](https://liofree.com/guides/mcp-token-trap/): 43 Google tools via MCP, 70,000 tokens per request: how my voice assistant became five times more expensive, and how I cut the cost per turn by 85%. Tested 2026-12-13.
 
+## Guides: AI in your business
+
+- [AI agent or just a script? How to tell the difference](https://liofree.com/guides/ai-or-script/): Many “AI automations” are a workflow tool plus one AI call. That’s often fine. Where AI is worth paying for, where a script is better, and how to tell. Tested 2026-12-21.
+
 ## Tools (no AI)
 
 - [Syncie](https://liofree.com/tools/syncie/): Syncie backs up your Windows folders to Google Drive or a USB drive on a schedule, with a recycle bin for deleted files. Free, open source, no AI, no account.
