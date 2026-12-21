@@ -2,59 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>MCP-Werkzeuge als Kostenfalle: 5-mal teurer – Liofree</title>
-<meta name="description" content="43 Google-Werkzeuge per MCP, 70.000 Token pro Anfrage: Wie mein Sprachassistent fünfmal teurer wurde und wie ich die Kosten pro Runde um 85 % gesenkt habe.">
-<link rel="canonical" href="https://liofree.com/de/blog/mcp-token-trap/">
-<link rel="alternate" hreflang="en" href="https://liofree.com/blog/mcp-token-trap/">
-<link rel="alternate" hreflang="de" href="https://liofree.com/de/blog/mcp-token-trap/">
-<link rel="alternate" hreflang="es" href="https://liofree.com/es/blog/mcp-token-trap/">
-<link rel="alternate" hreflang="x-default" href="https://liofree.com/blog/mcp-token-trap/">
-<meta property="og:title" content="MCP-Werkzeuge als Kostenfalle: 5-mal teurer – Liofree">
-<meta property="og:description" content="43 Google-Werkzeuge per MCP, 70.000 Token pro Anfrage: Wie mein Sprachassistent fünfmal teurer wurde und wie ich die Kosten pro Runde um 85 % gesenkt habe.">
-<meta property="og:image" content="https://liofree.com/og.png">
-<meta property="og:url" content="https://liofree.com/de/blog/mcp-token-trap/">
-<meta name="theme-color" content="#1F2A30">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
-
+<title>Liofree</title>
+<link rel="canonical" href="https://liofree.com/de/guides/mcp-token-trap/">
+<meta http-equiv="refresh" content="0; url=https://liofree.com/de/guides/mcp-token-trap/">
 </head>
-<body>
-<a class="skip" href="#main">Zum Inhalt springen</a>
-<header class="nav">
-  <a class="brand" href="/de/" aria-label="Liofree – Startseite">
-    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M36,26V70H58"/><circle cx="71" cy="70" r="6"/></svg>
-    <span>liofree</span>
-  </a>
-  <nav aria-label="Hauptmenü">
-    <a href="/de/tools/">Werkzeuge</a>
-    <a href="/de/agent/">Agent</a>
-    <a href="/de/blog/">Blog</a>
-    <a class="nur-breit" href="https://ko-fi.com/liofree" rel="noopener">Ko-fi</a>
-    <span class="langs"><a href="/blog/mcp-token-trap/" hreflang="en" lang="en">EN</a><a href="/de/blog/mcp-token-trap/" hreflang="de" lang="de" aria-current="true">DE</a><a href="/es/blog/mcp-token-trap/" hreflang="es" lang="es">ES</a></span>
-  </nav>
-</header>
-
-<main id="main" class="doc">
-  <h1>Wie 43 Google-Werkzeuge meinen KI-Assistenten fünfmal teurer gemacht haben</h1>
-  <p class='stand'>Stand: Dezember 2026.</p><p>Mein Sprachassistent LUNA liest Mails, trägt Termine ein und sucht Dateien. Anfang Dezember habe ich ihn auf Googles neue MCP-Schnittstelle umgestellt. Alles funktionierte sofort, nur die Rechnung nicht: Die Kosten pro Tag stiegen von etwa 0,16 $ auf etwa 0,80 $. Kein Fehler im Code, keine Endlosschleife. Der Grund steckte in den Werkzeugbeschreibungen.</p><figure><img src='/img/mcp-tageskosten.webp' width='1142' height='410' alt='Tageskosten: der Haiku-Anteil steigt ab dem 9. Dezember stark an' loading='lazy'><figcaption>Tageskosten in der Claude Console. Orange ist Claude Haiku 5.5, auf dem LUNA meistens läuft: Ab dem 9. Dezember, mit dem vollständigen Google-MCP, steigt dieser Anteil sprunghaft.</figcaption></figure><h2>Was passiert ist</h2><p>Seit dem 8. Dezember hängt an LUNA der Google-MCP mit sieben Diensten, ab dem 9. Dezember vollständig. Jeder MCP-Server meldet seine Werkzeuge an, mit Name, Beschreibung und Eingabeschema. Bei Google waren das 43 Werkzeuge.</p><p>Diese Beschreibungen gehen bei <b>jeder</b> Anfrage an das Sprachmodell mit, auch wenn ich nur „Wie spät ist es?“ frage. Das Modell muss ja wissen, was es aufrufen darf.</p><table><tr><th></th><th>Token pro Runde</th></tr><tr><td>Beschreibungen der 43 Google-Werkzeuge</td><td>rund 70.000</td></tr><tr><td>Ganze Runde mit Gespräch und Systemtext</td><td>rund 107.000</td></tr></table><h2>Warum gerade die 100.000 wehtun</h2><p>LUNA läuft meistens auf dem kleinen Modell Claude Haiku 5.5, nur schwierige Aufgaben gehen an ein größeres Modell. Bei den meisten Claude-Modellen kostet ein Token gleich viel, egal wie lang die Anfrage ist. Haiku 5.5 hat aber zwei Preisstufen (<a href='https://platform.claude.com/docs/en/about-claude/pricing'>offizielle Preisliste</a>):</p><table><tr><th>Claude Haiku 5.5</th><th>Eingabe je 1 Mio. Token</th><th>Ausgabe je 1 Mio. Token</th></tr><tr><td>Anfrage bis 100.000 Token</td><td>0,10 $</td><td>0,50 $</td></tr><tr><td>Anfrage über 100.000 Token</td><td>0,50 $</td><td>2,50 $</td></tr></table><p>Die Grenze gilt pro Anfrage, und dann wird die <b>ganze</b> Anfrage zum höheren Preis abgerechnet, auch Teile aus dem Cache. Mit 107.000 Token lag jede Runde knapp darüber: fünffacher Preis für jedes Token, nur wegen Werkzeugen, die ich an den meisten Tagen gar nicht benutze.</p><p>Die größeren Modelle haben diese Stufe nicht. Dort kosten die zusätzlichen 70.000 Token „nur“ ihren normalen Preis, aber eben bei jeder Runde.</p><h2>Die Lösung: weniger Werkzeuge zeigen</h2><p>Ich habe nachgesehen, welche Werkzeuge LUNA tatsächlich aufruft:</p><ul><li><b>26 Werkzeuge ausgeblendet</b>: selten genutzt und mit langen Beschreibungen, zum Beispiel Dokumente bearbeiten, Tabellen und die großen Drive-Funktionen.</li><li><b>17 Werkzeuge bleiben</b>: Mail, Kalender, Aufgaben, Kontaktsuche, Drive-Suche.</li></ul><table><tr><th>Schritt</th><th>Token pro Runde</th></tr><tr><td>Vorher, alle 43 Google-Werkzeuge</td><td>rund 107.000</td></tr><tr><td>26 Werkzeuge ausgeblendet</td><td>rund 74.000</td></tr><tr><td>Zusätzlich einen zweiten MCP-Server (Social-Media-Planung) aus dem Gespräch genommen</td><td>rund 65.800</td></tr></table><figure><img src='/img/mcp-token-de.webp' width='1200' height='520' alt='Token pro Runde vor und nach dem Ausblenden, mit der Grenze bei 100.000 Token' loading='lazy'></figure><p>Damit liegt jede Runde wieder klar unter 100.000 Token. Die Kosten pro Runde sind um etwa 85 % gesunken: weniger Token <b>und</b> wieder der niedrige Preis.</p><h2>Was ich zusätzlich eingebaut habe</h2><ul><li><b>Warnung im Log</b>: Sobald ein einzelner Aufruf über 100.000 Token geht, schreibt LUNA eine Warnung. So fällt es beim nächsten neuen Werkzeug sofort auf und nicht erst auf der Rechnung.</li><li><b>Nebenwirkung prüfen</b>: Nach dem Umbau wurde ein externer Kalender nicht mehr gelesen. Inzwischen ist das repariert. Lehre: Nach dem Ausblenden die wichtigsten Abläufe einmal durchtesten.</li></ul><h2>Was du daraus mitnehmen kannst</h2><ol><li><b>MCP-Werkzeuge kosten bei jeder Anfrage</b>, nicht erst beim Aufruf. Jeder angeschlossene Server bläht die Anfrage auf.</li><li><b>Prüfe die Preisstufen deines Modells.</b> Wo es eine Grenze gibt, entscheidet ein Token zu viel über den Preis der ganzen Anfrage.</li><li><b>Biete nur die Werkzeuge an, die gebraucht werden.</b> Alles andere ausblenden oder erst bei Bedarf laden.</li><li><b>Bau eine Warnschwelle ein.</b> Ein Logeintrag kostet nichts, eine unbemerkte Verfünffachung schon.</li></ol><p>Liofree baut <a href='/de/tools/'>Tools, die ohne KI auskommen</a>, und nutzt KI nur dort, wo sie sich lohnt. Dieser Fall zeigt, warum es sich lohnt, bei beidem genau hinzusehen.</p>
-</main>
-<footer class="foot">
-  <div class="foot-in">
-    <p class="foot-slogan">Quiet tools. Real impact.</p>
-    <nav aria-label="Rechtliches und Links">
-      <a href="/de/privacy/">Datenschutz</a>
-      <a href="/de/imprint/">Impressum</a>
-      <a href="https://github.com/Liofree" rel="noopener">GitHub</a>
-      <a href="https://ko-fi.com/liofree" rel="noopener">Ko-fi</a>
-    </nav>
-    <p class="foot-copy">© 2026 Liofree Software</p>
-  </div>
-</footer>
-
-</body>
+<body><p><a href="https://liofree.com/de/guides/mcp-token-trap/">https://liofree.com/de/guides/mcp-token-trap/</a></p></body>
 </html>

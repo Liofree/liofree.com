@@ -1,0 +1,25 @@
+# Liofree
+
+> We build with AI and without it. So we know where to turn it on, where to turn it off, and what it really costs. Liofree publishes tested guides on turning AI off, building with AI and using AI in a small business, and makes small Windows tools that work without AI. Author: Benjamin Bertl. Every page also exists in German (/de/) and Spanish (/es/).
+
+## Guides: Turn off AI & privacy
+
+- [How to turn off AI in Windows, Office and Gmail](https://liofree.com/guides/turn-off-ai/): Step by step: remove Copilot from Windows 11, switch it off in Word, Excel and Outlook, and turn off Gemini smart features in Gmail. Tested 2026-12-07.
+- [Google without AI: hide AI Overviews](https://liofree.com/guides/google-without-ai/): Google has no off switch for AI Overviews. With the “Web” filter or one Chrome setting you get plain search results again. Tested 2026-12-07.
+- [What AI services do with your chats – and how to stop the training](https://liofree.com/guides/ai-training-off/): Your chats can train AI models by default. Here is where to switch it off in ChatGPT, Gemini, Claude and Meta, and what still stays stored. Tested 2026-12-21.
+
+## Guides: Building with AI
+
+- [How 43 Google tools made my AI assistant five times more expensive](https://liofree.com/guides/mcp-token-trap/): 43 Google tools via MCP, 70,000 tokens per request: how my voice assistant became five times more expensive, and how I cut the cost per turn by 85%. Tested 2026-12-13.
+
+## Tools (no AI)
+
+- [Syncie](https://liofree.com/tools/syncie/): Syncie backs up your Windows folders to Google Drive or a USB drive on a schedule, with a recycle bin for deleted files. Free, open source, no AI, no account.
+- [Buggie](https://liofree.com/tools/buggie/): Buggie writes Android bug reports while you test: logcat, screenshots, screen recordings and device details in one click. Free, no installation, no AI.
+- [SpeechPilot](https://speechpilot.vip/en/): Dictation and text templates for Chrome. Speak instead of typing in any text field, and insert saved replies with a short keyword. Made for chat, support and virtual assistant work.
+
+## About
+
+- [All guides](https://liofree.com/guides/): Tested guides in three areas: turn off AI and protect your data, build with AI without cost traps, and use AI in a small business.
+- [About the author](https://liofree.com/about/): Liofree is Benjamin Bertl: Windows tools without AI, an AI assistant of his own, and guides that show what was tested and when.
+- [The Agent sin Name](https://liofree.com/agent/): An assistant for your Windows PC that arrives without a name. You give it one. Join the waiting list and hear from us when it is ready.

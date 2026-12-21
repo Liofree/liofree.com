@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Liofree – Kostenlose Windows-Tools für Backup und Bugreports</title>
-<meta name="description" content="Kleine, kostenlose Windows-Werkzeuge, die eine Aufgabe erledigen und dann Ruhe geben: Syncie sichert Ordner, Buggie schreibt Android-Fehlerberichte. Ohne Konto, ohne Tracking.">
+<title>Liofree – KI zu deinen Bedingungen, oder gar nicht</title>
+<meta name="description" content="Getestete Anleitungen, um KI abzuschalten, mit ihr zu bauen oder sie im Betrieb zu nutzen, dazu kleine Windows-Werkzeuge ohne KI. Kein Tracking, keine bezahlten Empfehlungen.">
 <link rel="canonical" href="https://liofree.com/de/">
 <link rel="alternate" hreflang="en" href="https://liofree.com/">
 <link rel="alternate" hreflang="de" href="https://liofree.com/de/">
 <link rel="alternate" hreflang="es" href="https://liofree.com/es/">
 <link rel="alternate" hreflang="x-default" href="https://liofree.com/">
-<meta property="og:title" content="Liofree – Kostenlose Windows-Tools für Backup und Bugreports">
-<meta property="og:description" content="Kleine, kostenlose Windows-Werkzeuge, die eine Aufgabe erledigen und dann Ruhe geben: Syncie sichert Ordner, Buggie schreibt Android-Fehlerberichte. Ohne Konto, ohne Tracking.">
+<meta property="og:title" content="Liofree – KI zu deinen Bedingungen, oder gar nicht">
+<meta property="og:description" content="Getestete Anleitungen, um KI abzuschalten, mit ihr zu bauen oder sie im Betrieb zu nutzen, dazu kleine Windows-Werkzeuge ohne KI. Kein Tracking, keine bezahlten Empfehlungen.">
 <meta property="og:image" content="https://liofree.com/og.png">
 <meta property="og:url" content="https://liofree.com/de/">
 <meta name="theme-color" content="#1F2A30">
@@ -22,7 +22,7 @@
 <link rel="preload" href="/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://liofree.com/#org", "name": "Liofree Software", "url": "https://liofree.com/", "logo": "https://liofree.com/og.png", "slogan": "Quiet tools. Real impact.", "sameAs": ["https://github.com/Liofree", "https://ko-fi.com/liofree"]}, {"@type": "SoftwareApplication", "name": "Syncie", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "0.4.1", "downloadUrl": "https://github.com/Liofree/Syncie/releases/latest", "publisher": {"@id": "https://liofree.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "SoftwareApplication", "name": "Buggie", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "1.0.0", "downloadUrl": "https://github.com/Liofree/Buggie/releases/latest", "publisher": {"@id": "https://liofree.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://liofree.com/#org", "name": "Liofree Software", "url": "https://liofree.com/", "logo": "https://liofree.com/og.png", "slogan": "Quiet tools. Real impact.", "founder": {"@id": "https://liofree.com/about/#ben"}, "sameAs": ["https://github.com/Liofree", "https://ko-fi.com/liofree"]}, {"@type": "SoftwareApplication", "name": "Syncie", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "0.4.1", "downloadUrl": "https://github.com/Liofree/Syncie/releases/latest", "publisher": {"@id": "https://liofree.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "SoftwareApplication", "name": "Buggie", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "1.0.0", "downloadUrl": "https://github.com/Liofree/Buggie/releases/latest", "publisher": {"@id": "https://liofree.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -32,10 +32,10 @@
     <span>liofree</span>
   </a>
   <nav aria-label="Hauptmenü">
-    <a href="/de/tools/">Werkzeuge</a>
-    <a href="/de/agent/">Agent</a>
-    <a href="/de/blog/">Blog</a>
-    <a class="nur-breit" href="https://ko-fi.com/liofree" rel="noopener">Ko-fi</a>
+    <a href="/de/guides/">Ratgeber</a>
+    <a class="nur-breit" href="/de/tools/">Werkzeuge</a>
+    <a class="nur-breit" href="/de/agent/">Agent</a>
+    <a href="/de/about/">Über mich</a>
     <span class="langs"><a href="/" hreflang="en" lang="en">EN</a><a href="/de/" hreflang="de" lang="de" aria-current="true">DE</a><a href="/es/" hreflang="es" lang="es">ES</a></span>
   </nav>
 </header>
@@ -48,12 +48,14 @@
       <div class="col" data-feed="speechpilot"></div>
     </div>
     <div class="hero-in">
-      <h1>Quiet tools<i>.</i><br>Real impact<i>.</i></h1>
-      <p class="lead">Kleine Windows-Werkzeuge, die eine Aufgabe gut erledigen und dann Ruhe geben. Kostenlos, quelloffen, und nichts verlässt deinen Computer, was du nicht selbst losschickst.</p>
-      <p class="cta">
-        <a class="btn" href="#tools">Zu den Werkzeugen</a>
-        <a class="btn ghost" href="https://ko-fi.com/liofree" rel="noopener">Auf Ko-fi unterstützen</a>
-      </p>
+      <h1>KI zu deinen Bedingungen<i>.</i><br>Oder gar nicht<i>.</i></h1>
+      <p class="lead">Wir bauen mit KI und ohne. Darum wissen wir, wo man sie einschaltet, wo man sie abschaltet und was sie wirklich kostet.</p>
+      <h2 class="wege-q" id="wege-h">Wo fängst du an?</h2>
+      <ul class="wege" aria-labelledby="wege-h">
+        <li><a href="/de/guides/#off"><b>Ich will KI abschalten</b><span>Windows, Office, Google und deine Chats: Schritt für Schritt, getestet.</span></a></li>
+        <li><a href="/de/guides/#build"><b>Ich baue mit KI</b><span>Kosten, Fallen und Codequalität, gemessen an echten Projekten.</span></a></li>
+        <li><a href="/de/guides/#business"><b>Ich will KI im Betrieb nutzen</b><span>Wo sich KI lohnt, wo ein einfaches Skript reicht und was es kostet.</span></a></li>
+      </ul>
     </div>
     <ul class="facts">
       <li><b>0</b>Tracker oder Werbung in den Werkzeugen</li>
@@ -74,6 +76,7 @@
 
   <section id="tools" class="tools" aria-labelledby="tools-h">
     <h2 id="tools-h">Die Werkzeuge</h2>
+    <p class="tools-lead">Kleine Windows-Werkzeuge, die eine Aufgabe gut erledigen und dann Ruhe geben. Kostenlos, quelloffen, und nichts verlässt deinen Computer, was du nicht selbst losschickst.</p>
 
     <article class="tool">
       <header>

@@ -79,7 +79,7 @@ code { font: 0.9em ui-monospace, Consolas, monospace; color: var(--teal-hi); ove
 @keyframes ein { from { opacity: 0; transform: translateY(6px); } }
 
 .hero-in { max-width: 62rem; }
-.hero h1 { font-size: clamp(3.2rem, 10vw, 8.5rem); letter-spacing: -0.045em; line-height: 0.92; }
+.hero h1 { font-size: clamp(2.6rem, 7.2vw, 6.4rem); letter-spacing: -0.045em; line-height: 0.95; text-wrap: balance; }
 .hero h1 i { font-style: normal; color: var(--teal); }
 .lead { max-width: 36rem; margin: 28px 0 0; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: #C9D5D4; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; }
@@ -91,6 +91,19 @@ code { font: 0.9em ui-monospace, Consolas, monospace; color: var(--teal-hi); ove
 .btn:hover { background: var(--teal-hi); border-color: var(--teal-hi); color: var(--deep); }
 .btn.ghost { background: transparent; color: var(--text); border-color: var(--line); }
 .btn.ghost:hover { border-color: var(--text); }
+
+/* Drei gleichrangige Einstiege (abschalten / bauen / im Betrieb) */
+.wege-q { margin: 40px 0 14px; font-size: 0.95rem; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+.wege { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 62rem; }
+.wege a {
+  display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 20px 22px 22px;
+  border: 1px solid var(--line); border-radius: 16px; background: rgba(23, 32, 37, 0.94);
+  color: var(--text); text-decoration: none; transition: border-color 0.15s, background 0.15s;
+}
+.wege a:hover { border-color: var(--teal-hi); background: rgba(31, 42, 48, 0.9); color: var(--text); }
+.wege b { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
+.wege b::after { content: " →"; color: var(--teal); }
+.wege span { color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
 
 .facts {
   list-style: none; margin: clamp(48px, 9vh, 96px) 0 0; padding: 22px 0 0;
@@ -125,6 +138,7 @@ code { font: 0.9em ui-monospace, Consolas, monospace; color: var(--teal-hi); ove
 /* Werkzeuge */
 .tools, .ways, .kofi { padding: clamp(72px, 12vw, 140px) var(--pad) 0; }
 .tools > h2, .ways > h2 { font-size: clamp(1rem, 1.4vw, 1.15rem); font-weight: 500; letter-spacing: 0; color: var(--muted); margin-bottom: 24px; }
+.tools-lead { max-width: 36rem; margin: 0 0 32px; color: #C9D5D4; }
 .tool {
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px 64px;
   padding: 48px 0 56px; border-top: 1px solid var(--line);
@@ -169,6 +183,11 @@ code { font: 0.9em ui-monospace, Consolas, monospace; color: var(--teal-hi); ove
 .doc img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
 .doc figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
 .doc .stand { color: var(--muted); }
+.doc .byline { margin: 18px 0 0; color: var(--muted); font-size: 0.95rem; }
+.doc .rubriken { display: flex; flex-wrap: wrap; gap: 8px; }
+.doc .rubriken a { padding: 4px 14px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: 0.92rem; }
+.doc .rubriken a:hover { border-color: var(--teal-hi); }
+.doc h2[id] { scroll-margin-top: 24px; }
 .doc li { margin: 0.5em 0; }
 .doc table { border-collapse: collapse; margin: 20px 0; width: 100%; }
 .doc th, .doc td { border-bottom: 1px solid var(--line); padding: 8px 12px 8px 0; text-align: left; vertical-align: top; }
@@ -193,11 +212,11 @@ code { font: 0.9em ui-monospace, Consolas, monospace; color: var(--teal-hi); ove
   .hero::before { background: rgba(23, 32, 37, 0.84); }
   .feed { grid-template-columns: 1fr; }
   .feed .col:not(:first-child) { display: none; }
-  .tool, .ways dl { grid-template-columns: 1fr; }
+  .tool, .ways dl, .wege { grid-template-columns: 1fr; }
   .facts { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 560px) {
-  .nav nav > a:first-child, .nav nav > .nur-breit { display: none; }
+  .nav nav > .nur-breit { display: none; }
   .agent-band::before { right: -45%; opacity: 0.4; }
   .pause { top: auto; bottom: 14px; }
   .hero { padding-bottom: 56px; }

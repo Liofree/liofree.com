@@ -2,59 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Herramientas MCP: mi asistente, 5 veces más caro – Liofree</title>
-<meta name="description" content="43 herramientas de Google por MCP, 70.000 tokens por petición: cómo mi asistente de voz se volvió cinco veces más caro y cómo bajé el coste por turno un 85 %.">
-<link rel="canonical" href="https://liofree.com/es/blog/mcp-token-trap/">
-<link rel="alternate" hreflang="en" href="https://liofree.com/blog/mcp-token-trap/">
-<link rel="alternate" hreflang="de" href="https://liofree.com/de/blog/mcp-token-trap/">
-<link rel="alternate" hreflang="es" href="https://liofree.com/es/blog/mcp-token-trap/">
-<link rel="alternate" hreflang="x-default" href="https://liofree.com/blog/mcp-token-trap/">
-<meta property="og:title" content="Herramientas MCP: mi asistente, 5 veces más caro – Liofree">
-<meta property="og:description" content="43 herramientas de Google por MCP, 70.000 tokens por petición: cómo mi asistente de voz se volvió cinco veces más caro y cómo bajé el coste por turno un 85 %.">
-<meta property="og:image" content="https://liofree.com/og.png">
-<meta property="og:url" content="https://liofree.com/es/blog/mcp-token-trap/">
-<meta name="theme-color" content="#1F2A30">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
-
+<title>Liofree</title>
+<link rel="canonical" href="https://liofree.com/es/guides/mcp-token-trap/">
+<meta http-equiv="refresh" content="0; url=https://liofree.com/es/guides/mcp-token-trap/">
 </head>
-<body>
-<a class="skip" href="#main">Saltar al contenido</a>
-<header class="nav">
-  <a class="brand" href="/es/" aria-label="Liofree – inicio">
-    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M36,26V70H58"/><circle cx="71" cy="70" r="6"/></svg>
-    <span>liofree</span>
-  </a>
-  <nav aria-label="Principal">
-    <a href="/es/tools/">Herramientas</a>
-    <a href="/es/agent/">Agente</a>
-    <a href="/es/blog/">Blog</a>
-    <a class="nur-breit" href="https://ko-fi.com/liofree" rel="noopener">Ko-fi</a>
-    <span class="langs"><a href="/blog/mcp-token-trap/" hreflang="en" lang="en">EN</a><a href="/de/blog/mcp-token-trap/" hreflang="de" lang="de">DE</a><a href="/es/blog/mcp-token-trap/" hreflang="es" lang="es" aria-current="true">ES</a></span>
-  </nav>
-</header>
-
-<main id="main" class="doc">
-  <h1>Cómo 43 herramientas de Google hicieron mi asistente de IA cinco veces más caro</h1>
-  <p class='stand'>Actualizado: diciembre de 2026.</p><p>Mi asistente de voz LUNA lee correos, apunta citas y busca archivos. A principios de diciembre lo pasé a la nueva interfaz MCP de Google. Todo funcionó a la primera, menos la factura: el coste diario pasó de unos 0,16 $ a unos 0,80 $. Ningún fallo en el código, ningún bucle infinito. La causa estaba en las descripciones de las herramientas.</p><figure><img src='/img/mcp-tageskosten.webp' width='1142' height='410' alt='Coste diario: la parte de Haiku se dispara desde el 9 de diciembre' loading='lazy'><figcaption>Coste diario en la Claude Console (interfaz en alemán). Naranja es Claude Haiku 5.5, con el que LUNA funciona casi siempre: desde el 9 de diciembre, con el MCP de Google completo, esa parte se dispara.</figcaption></figure><h2>Qué pasó</h2><p>Desde el 8 de diciembre LUNA está conectado al MCP de Google con siete servicios, por completo desde el 9 de diciembre. Cada servidor MCP anuncia sus herramientas con nombre, descripción y esquema de entrada. En el caso de Google eran 43 herramientas.</p><p>Estas descripciones se envían con <b>cada</b> petición al modelo de lenguaje, aunque solo pregunte «¿Qué hora es?». El modelo necesita saber qué puede llamar.</p><table><tr><th></th><th>Tokens por turno</th></tr><tr><td>Descripciones de las 43 herramientas de Google</td><td>unos 70.000</td></tr><tr><td>Turno completo con conversación y texto de sistema</td><td>unos 107.000</td></tr></table><h2>Por qué duelen justo los 100.000</h2><p>LUNA funciona casi siempre con el modelo pequeño Claude Haiku 5.5; solo las tareas difíciles van a un modelo más grande. En la mayoría de los modelos de Claude un token cuesta lo mismo sea cual sea la longitud de la petición. Pero Haiku 5.5 tiene dos tramos de precio (<a href='https://platform.claude.com/docs/en/about-claude/pricing'>precios oficiales</a>):</p><table><tr><th>Claude Haiku 5.5</th><th>Entrada por 1 M de tokens</th><th>Salida por 1 M de tokens</th></tr><tr><td>Petición de hasta 100.000 tokens</td><td>0,10 $</td><td>0,50 $</td></tr><tr><td>Petición de más de 100.000 tokens</td><td>0,50 $</td><td>2,50 $</td></tr></table><p>El límite se aplica por petición, y entonces <b>toda</b> la petición se cobra al precio alto, incluidas las partes en caché. Con 107.000 tokens cada turno quedaba justo por encima: cinco veces el precio por cada token, solo por herramientas que la mayoría de los días ni uso.</p><p>Los modelos más grandes no tienen este tramo. Allí los 70.000 tokens extra cuestan «solo» su precio normal, pero en cada turno.</p><h2>La solución: mostrar menos herramientas</h2><p>Revisé qué herramientas llama LUNA de verdad:</p><ul><li><b>26 herramientas ocultas</b>: poco usadas y con descripciones largas, por ejemplo editar documentos, hojas de cálculo y las funciones grandes de Drive.</li><li><b>17 herramientas se quedan</b>: correo, calendario, tareas, búsqueda de contactos, búsqueda en Drive.</li></ul><table><tr><th>Paso</th><th>Tokens por turno</th></tr><tr><td>Antes, las 43 herramientas de Google</td><td>unos 107.000</td></tr><tr><td>26 herramientas ocultas</td><td>unos 74.000</td></tr><tr><td>Además, un segundo servidor MCP (planificación de redes sociales) fuera de la conversación</td><td>unos 65.800</td></tr></table><figure><img src='/img/mcp-token-es.webp' width='1200' height='520' alt='Tokens por turno antes y después de ocultar herramientas, con el límite de 100.000 tokens' loading='lazy'></figure><p>Ahora cada turno queda claramente por debajo de 100.000 tokens. El coste por turno bajó alrededor de un 85 %: menos tokens <b>y</b> otra vez el precio bajo.</p><h2>Lo que añadí además</h2><ul><li><b>Aviso en el registro</b>: en cuanto una sola llamada supera los 100.000 tokens, LUNA escribe un aviso. Así la próxima herramienta nueva que lo empuje por encima se nota enseguida y no en la factura.</li><li><b>Revisar efectos secundarios</b>: tras el cambio, un calendario externo dejó de leerse. Ya está arreglado. Lección: después de ocultar herramientas, prueba una vez los procesos más importantes.</li></ul><h2>Qué puedes llevarte</h2><ol><li><b>Las herramientas MCP cuestan en cada petición</b>, no solo cuando se usan. Cada servidor conectado hace la petición más grande.</li><li><b>Revisa los tramos de precio de tu modelo.</b> Donde hay un límite, un token de más decide el precio de toda la petición.</li><li><b>Ofrece solo las herramientas que necesitas.</b> Oculta el resto o cárgalo cuando haga falta.</li><li><b>Pon un umbral de aviso.</b> Una línea en el registro no cuesta nada; multiplicar por cinco sin darte cuenta, sí.</li></ol><p>Liofree hace <a href='/es/tools/'>herramientas que funcionan sin IA</a> y usa la IA solo donde compensa. Este caso muestra por qué vale la pena mirar bien las dos cosas.</p>
-</main>
-<footer class="foot">
-  <div class="foot-in">
-    <p class="foot-slogan">Quiet tools. Real impact.</p>
-    <nav aria-label="Legal y enlaces">
-      <a href="/es/privacy/">Privacidad</a>
-      <a href="/es/imprint/">Aviso legal</a>
-      <a href="https://github.com/Liofree" rel="noopener">GitHub</a>
-      <a href="https://ko-fi.com/liofree" rel="noopener">Ko-fi</a>
-    </nav>
-    <p class="foot-copy">© 2026 Liofree Software</p>
-  </div>
-</footer>
-
-</body>
+<body><p><a href="https://liofree.com/es/guides/mcp-token-trap/">https://liofree.com/es/guides/mcp-token-trap/</a></p></body>
 </html>

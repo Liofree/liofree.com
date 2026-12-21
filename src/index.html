@@ -2,7 +2,7 @@
 <html lang="{{lang}}">
 <head>
 {{> head}}
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://liofree.com/#org", "name": "Liofree Software", "url": "https://liofree.com/", "logo": "https://liofree.com/og.png", "slogan": "Quiet tools. Real impact.", "sameAs": ["https://github.com/Liofree", "https://ko-fi.com/liofree"]}, {"@type": "SoftwareApplication", "name": "Syncie", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "0.4.1", "downloadUrl": "https://github.com/Liofree/Syncie/releases/latest", "publisher": {"@id": "https://liofree.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "SoftwareApplication", "name": "Buggie", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "1.0.0", "downloadUrl": "https://github.com/Liofree/Buggie/releases/latest", "publisher": {"@id": "https://liofree.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://liofree.com/#org", "name": "Liofree Software", "url": "https://liofree.com/", "logo": "https://liofree.com/og.png", "slogan": "Quiet tools. Real impact.", "founder": {"@id": "https://liofree.com/about/#ben"}, "sameAs": ["https://github.com/Liofree", "https://ko-fi.com/liofree"]}, {"@type": "SoftwareApplication", "name": "Syncie", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "0.4.1", "downloadUrl": "https://github.com/Liofree/Syncie/releases/latest", "publisher": {"@id": "https://liofree.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "SoftwareApplication", "name": "Buggie", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "1.0.0", "downloadUrl": "https://github.com/Liofree/Buggie/releases/latest", "publisher": {"@id": "https://liofree.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]}</script>
 </head>
 <body>
 {{> header}}
@@ -14,12 +14,14 @@
       <div class="col" data-feed="speechpilot"></div>
     </div>
     <div class="hero-in">
-      <h1>Quiet tools<i>.</i><br>Real impact<i>.</i></h1>
+      <h1>{{claim}}</h1>
       <p class="lead">{{hero_lead}}</p>
-      <p class="cta">
-        <a class="btn" href="#tools">{{hero_cta}}</a>
-        <a class="btn ghost" href="https://ko-fi.com/liofree" rel="noopener">{{hero_kofi}}</a>
-      </p>
+      <h2 class="wege-q" id="wege-h">{{wege_q}}</h2>
+      <ul class="wege" aria-labelledby="wege-h">
+        <li><a href="{{pre}}guides/#off"><b>{{weg_off_t}}</b><span>{{weg_off_d}}</span></a></li>
+        <li><a href="{{pre}}guides/#build"><b>{{weg_build_t}}</b><span>{{weg_build_d}}</span></a></li>
+        <li><a href="{{pre}}guides/#business"><b>{{weg_biz_t}}</b><span>{{weg_biz_d}}</span></a></li>
+      </ul>
     </div>
     <ul class="facts">
       <li><b>0</b>{{fact_tracker}}</li>
@@ -40,6 +42,7 @@
 
   <section id="tools" class="tools" aria-labelledby="tools-h">
     <h2 id="tools-h">{{tools_h}}</h2>
+    <p class="tools-lead">{{tools_lead}}</p>
 
     <article class="tool">
       <header>

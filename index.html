@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Liofree – Free Windows tools for backup and bug reports</title>
-<meta name="description" content="Small, free Windows tools that do one job and stay out of your way: Syncie backs up folders, Buggie writes Android bug reports. No accounts, no tracking.">
+<title>Liofree – AI on your terms, or not at all</title>
+<meta name="description" content="Tested guides to turn AI off, build with it or use it in your business, plus small Windows tools without AI. No tracking, no paid recommendations.">
 <link rel="canonical" href="https://liofree.com/">
 <link rel="alternate" hreflang="en" href="https://liofree.com/">
 <link rel="alternate" hreflang="de" href="https://liofree.com/de/">
 <link rel="alternate" hreflang="es" href="https://liofree.com/es/">
 <link rel="alternate" hreflang="x-default" href="https://liofree.com/">
-<meta property="og:title" content="Liofree – Free Windows tools for backup and bug reports">
-<meta property="og:description" content="Small, free Windows tools that do one job and stay out of your way: Syncie backs up folders, Buggie writes Android bug reports. No accounts, no tracking.">
+<meta property="og:title" content="Liofree – AI on your terms, or not at all">
+<meta property="og:description" content="Tested guides to turn AI off, build with it or use it in your business, plus small Windows tools without AI. No tracking, no paid recommendations.">
 <meta property="og:image" content="https://liofree.com/og.png">
 <meta property="og:url" content="https://liofree.com/">
 <meta name="theme-color" content="#1F2A30">
@@ -22,7 +22,7 @@
 <link rel="preload" href="/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://liofree.com/#org", "name": "Liofree Software", "url": "https://liofree.com/", "logo": "https://liofree.com/og.png", "slogan": "Quiet tools. Real impact.", "sameAs": ["https://github.com/Liofree", "https://ko-fi.com/liofree"]}, {"@type": "SoftwareApplication", "name": "Syncie", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "0.4.1", "downloadUrl": "https://github.com/Liofree/Syncie/releases/latest", "publisher": {"@id": "https://liofree.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "SoftwareApplication", "name": "Buggie", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "1.0.0", "downloadUrl": "https://github.com/Liofree/Buggie/releases/latest", "publisher": {"@id": "https://liofree.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://liofree.com/#org", "name": "Liofree Software", "url": "https://liofree.com/", "logo": "https://liofree.com/og.png", "slogan": "Quiet tools. Real impact.", "founder": {"@id": "https://liofree.com/about/#ben"}, "sameAs": ["https://github.com/Liofree", "https://ko-fi.com/liofree"]}, {"@type": "SoftwareApplication", "name": "Syncie", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "0.4.1", "downloadUrl": "https://github.com/Liofree/Syncie/releases/latest", "publisher": {"@id": "https://liofree.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "SoftwareApplication", "name": "Buggie", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "1.0.0", "downloadUrl": "https://github.com/Liofree/Buggie/releases/latest", "publisher": {"@id": "https://liofree.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,10 +32,10 @@
     <span>liofree</span>
   </a>
   <nav aria-label="Main">
-    <a href="/tools/">Tools</a>
-    <a href="/agent/">Agent</a>
-    <a href="/blog/">Blog</a>
-    <a class="nur-breit" href="https://ko-fi.com/liofree" rel="noopener">Ko-fi</a>
+    <a href="/guides/">Guides</a>
+    <a class="nur-breit" href="/tools/">Tools</a>
+    <a class="nur-breit" href="/agent/">Agent</a>
+    <a href="/about/">About</a>
     <span class="langs"><a href="/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/de/" hreflang="de" lang="de">DE</a><a href="/es/" hreflang="es" lang="es">ES</a></span>
   </nav>
 </header>
@@ -48,12 +48,14 @@
       <div class="col" data-feed="speechpilot"></div>
     </div>
     <div class="hero-in">
-      <h1>Quiet tools<i>.</i><br>Real impact<i>.</i></h1>
-      <p class="lead">Small Windows tools that do one job well, then get out of your way. Free, open source, and nothing leaves your computer that you didn’t send yourself.</p>
-      <p class="cta">
-        <a class="btn" href="#tools">See the tools</a>
-        <a class="btn ghost" href="https://ko-fi.com/liofree" rel="noopener">Support on Ko-fi</a>
-      </p>
+      <h1>AI on your terms<i>.</i><br>Or not at all<i>.</i></h1>
+      <p class="lead">We build with AI and without it. So we know where to turn it on, where to turn it off, and what it really costs.</p>
+      <h2 class="wege-q" id="wege-h">Where do you start?</h2>
+      <ul class="wege" aria-labelledby="wege-h">
+        <li><a href="/guides/#off"><b>I want to turn AI off</b><span>Windows, Office, Google and your chats: step by step, tested.</span></a></li>
+        <li><a href="/guides/#build"><b>I build with AI</b><span>Costs, traps and code quality, measured on real projects.</span></a></li>
+        <li><a href="/guides/#business"><b>I want to use AI in my business</b><span>Where AI pays off, where a plain script does the job, and what it costs.</span></a></li>
+      </ul>
     </div>
     <ul class="facts">
       <li><b>0</b>trackers or ads in the tools</li>
@@ -74,6 +76,7 @@
 
   <section id="tools" class="tools" aria-labelledby="tools-h">
     <h2 id="tools-h">The tools</h2>
+    <p class="tools-lead">Small Windows tools that do one job well, then get out of your way. Free, open source, and nothing leaves your computer that you didn’t send yourself.</p>
 
     <article class="tool">
       <header>
