@@ -13,6 +13,7 @@ LANGS = {"en": "", "de": "de/", "es": "es/"}
 PAGES = {"index": "", "privacy": "privacy/", "imprint": "imprint/", "blog": "blog/",
          "blog_turn_off_ai": "blog/turn-off-ai/", "blog_google_without_ai": "blog/google-without-ai/",
          "blog_mcp_token_trap": "blog/mcp-token-trap/",
+         "blog_ai_training_off": "blog/ai-training-off/",
          "agent": "agent/", "tools": "tools/", "tools_syncie": "tools/syncie/", "tools_buggie": "tools/buggie/"}
 
 
