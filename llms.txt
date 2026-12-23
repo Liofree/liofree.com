@@ -11,6 +11,7 @@
 ## Guides: Building with AI
 
 - [How 43 Google tools made my AI assistant five times more expensive](https://liofree.com/guides/mcp-token-trap/): 43 Google tools via MCP, 70,000 tokens per request: how my voice assistant became five times more expensive, and how I cut the cost per turn by 85%. Tested 2026-12-13.
+- [What happens to your app when the AI builder shuts down?](https://liofree.com/guides/ai-builder-shuts-down/): The AI app builder Anything is closing and its hosted apps go offline. What runs at the provider, what runs on your computer, and four habits that keep your app alive. Tested 2026-12-23.
 
 ## Guides: AI in your business
 

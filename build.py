@@ -19,6 +19,7 @@ GUIDES = {
     "blog_ai_training_off": ("ai-training-off", "off", "2026-12-21"),
     "blog_mcp_token_trap": ("mcp-token-trap", "build", "2026-12-13"),
     "blog_ai_or_script": ("ai-or-script", "biz", "2026-12-21"),
+    "blog_ai_builder_shuts_down": ("ai-builder-shuts-down", "build", "2026-12-23"),
 }
 PAGES = {"index": "", "guides": "guides/",
          **{name: f"guides/{g[0]}/" for name, g in GUIDES.items()},
