@@ -21,6 +21,7 @@ GUIDES = {
     "blog_ai_or_script": ("ai-or-script", "biz", "2026-12-21"),
     "blog_ai_builder_shuts_down": ("ai-builder-shuts-down", "build", "2026-12-23"),
 }
+GEPRUEFT = {"blog_ai_builder_shuts_down"}  # aus Quellen recherchiert: "Geprueft am" statt "Getestet am"
 PAGES = {"index": "", "guides": "guides/",
          **{name: f"guides/{g[0]}/" for name, g in GUIDES.items()},
          "tools": "tools/", "tools_syncie": "tools/syncie/", "tools_buggie": "tools/buggie/",
@@ -78,7 +79,7 @@ def main():
             if name in GUIDES:
                 slug, rub, iso = GUIDES[name]
                 t["byline"] = (f'<p class="byline">{t["by"]} <a href="/{pre}about/">Benjamin Bertl</a> · '
-                               f'{t["tested"]} <time datetime="{iso}">{datum(iso, t)}</time></p>')
+                               f'{t["checked" if name in GEPRUEFT else "tested"]} <time datetime="{iso}">{datum(iso, t)}</time></p>')
                 t["ld"] = ld({"@context": "https://schema.org", "@graph": [
                     {"@type": "Article", "headline": text(t["h1"]), "description": t["description"], "inLanguage": lang,
                      "datePublished": iso, "dateModified": iso, "url": t["canonical"], "mainEntityOfPage": t["canonical"],
@@ -126,7 +127,7 @@ def llms(texte):
          "Every page also exists in German (/de/) and Spanish (/es/).", ""]
     for rub in ("off", "build", "biz"):
         z += [f"## Guides: {text(t['rub_' + rub])}", ""]
-        z += [f"- [{text(t['h1_' + n])}]({SITE}guides/{g[0]}/): {t['desc_' + n]} Tested {g[2]}."
+        z += [f"- [{text(t['h1_' + n])}]({SITE}guides/{g[0]}/): {t['desc_' + n]} {'Checked' if n in GEPRUEFT else 'Tested'} {g[2]}."
               for n, g in GUIDES.items() if g[1] == rub]
         z.append("")
     z += ["## Tools (no AI)", "",
