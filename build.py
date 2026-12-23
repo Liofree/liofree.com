@@ -21,7 +21,7 @@ GUIDES = {
     "blog_ai_or_script": ("ai-or-script", "biz", "2026-12-21"),
     "blog_ai_builder_shuts_down": ("ai-builder-shuts-down", "build", "2026-12-23"),
 }
-GEPRUEFT = {"blog_ai_builder_shuts_down"}  # aus Quellen recherchiert: "Geprueft am" statt "Getestet am"
+GEPRUEFT = {"blog_ai_builder_shuts_down", "blog_ai_or_script"}  # aus Quellen recherchiert: "Geprueft am" statt "Getestet am"
 PAGES = {"index": "", "guides": "guides/",
          **{name: f"guides/{g[0]}/" for name, g in GUIDES.items()},
          "tools": "tools/", "tools_syncie": "tools/syncie/", "tools_buggie": "tools/buggie/",
@@ -122,7 +122,7 @@ def llms(texte):
     """Kurzuebersicht fuer KI-Suchen (llmstxt.org), englisch, Sprachfassungen unter /de/ und /es/."""
     t = {**texte["_"], **texte["en"]}
     z = ["# Liofree", "",
-         "> " + text(t["hero_lead"]) + " Liofree publishes tested guides on turning AI off, building with AI and using "
+         "> " + text(t["hero_lead"]) + " Liofree publishes guides, tested or checked against sources, on turning AI off, building with AI and using "
          "AI in a small business, and makes small Windows tools that work without AI. Author: Benjamin Bertl. "
          "Every page also exists in German (/de/) and Spanish (/es/).", ""]
     for rub in ("off", "build", "biz"):
