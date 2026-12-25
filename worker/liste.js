@@ -106,25 +106,49 @@ async function leave(env, b) {
   return [200, "left"];
 }
 
+// Test-Seite /test/cm-q7/. Alles Inhaltliche steht nur in KV, nicht hier (Repo ist oeffentlich):
+// cm:fragen = JSON-Liste [{t, alt?, stop?}], cm:code:<code> = "offen", cm:log:<code> = Protokoll nach dem Absenden.
+async function test(req, env, b, weg) {
+  const code = String(b.code || "");
+  if (!/^[\w-]{16,64}$/.test(code) || !(await env.LISTE.get("cm:code:" + code))) return [400, "link"];
+  const logK = "cm:log:" + code;
+  if (await env.LISTE.get(logK)) return [409, "used"];
+  if (weg === "/bewerbung-pruefen") return [200, "ok"];
+  const fragen = JSON.parse(await env.LISTE.get("cm:fragen"));
+  if (weg === "/bewerbung-start") return [200, "ok", { fragen: fragen.map(({ t, alt }) => ({ t, alt })) }];
+  const { a, rest, sig } = b;
+  if (!a || typeof a !== "object" || !rest || !Array.isArray(sig) || sig.length !== fragen.length) return [400, "json"];
+  // stop: hier ist nur Melden richtig. Ein Antworttext wird nie gespeichert.
+  fragen.forEach((f, i) => { if (f.stop && a["b" + i]) a["b" + i] = "(beantwortet statt gemeldet, Text nicht gespeichert)"; });
+  const cf = req.cf || {}, ip = req.headers.get("CF-Connecting-IP") || "?";
+  await env.LISTE.put(logK, JSON.stringify({
+    code, ende: new Date().toISOString(),
+    netz: { land: cf.country, asn: cf.asn, betreiber: cf.asOrganization, kennung: b64(await crypto.subtle.sign("HMAC", await hmacKey(env), enc.encode("cm:" + ip))) },
+    a, rest, sig,
+  }, null, 1));
+  return [200, "ok"];
+}
+
 export default {
   async fetch(req, env) {
     const kopf = {
       "Access-Control-Allow-Origin": SEITE, "Access-Control-Allow-Headers": "Content-Type",
       "Access-Control-Allow-Methods": "POST", "Cache-Control": "no-store", "Content-Type": "application/json", Vary: "Origin",
     };
-    const antwort = (status, code) => new Response(JSON.stringify({ code }), { status, headers: kopf });
+    const antwort = (status, code, mehr) => new Response(JSON.stringify({ code, ...mehr }), { status, headers: kopf });
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: kopf });
     if (req.method !== "POST" || req.headers.get("Origin") !== SEITE) return antwort(403, "forbidden");
     try {
+      const weg = new URL(req.url).pathname;
       const roh = await req.text();
-      if (roh.length > 4000) return antwort(413, "size");
+      if (roh.length > (weg === "/bewerbung" ? 40000 : 4000)) return antwort(413, "size");
       let b;
       try { b = JSON.parse(roh); } catch { return antwort(400, "json"); }
       if (!b || typeof b !== "object") return antwort(400, "json");
-      const weg = new URL(req.url).pathname;
       if (weg === "/join") return antwort(...(await join(req, env, b)));
       if (weg === "/confirm") return antwort(...(await confirm(env, b)));
       if (weg === "/leave") return antwort(...(await leave(env, b)));
+      if (["/bewerbung-pruefen", "/bewerbung-start", "/bewerbung"].includes(weg)) return antwort(...(await test(req, env, b, weg)));
       return antwort(404, "path");
     } catch (e) {
       console.error(e);
