@@ -167,12 +167,14 @@ code { font: 0.9em ui-monospace, Consolas, monospace; color: var(--teal-hi); ove
 
 /* Fußzeile */
 .foot { border-top: 1px solid var(--line); background: var(--deep); padding: 40px var(--pad); color: var(--muted); font-size: 0.92rem; }
-.foot-in { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px 32px; }
+.foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
 .foot-slogan { margin: 0; color: var(--text); font-weight: 600; font-size: 1.1rem; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .foot nav a { color: var(--muted); }
 .foot nav a:hover { color: var(--text); }
 .foot-copy { margin: 0; }
+.foot-ki { flex: none; border-radius: 9px; }
+.foot-ki img { display: block; }
 
 /* Rechtstexte */
 .doc { max-width: 46rem; padding: 140px var(--pad) 96px; }
@@ -196,6 +198,18 @@ code { font: 0.9em ui-monospace, Consolas, monospace; color: var(--teal-hi); ove
 .doc .worte td, .doc .worte th { text-align: left; white-space: normal; hyphens: auto; }
 @media (max-width: 560px) { .doc .worte { font-size: 14px; } }
 .doc td + td { white-space: nowrap; }
+/* Texttabelle: am Handy eine Karte je Zeile statt drei schmaler Spalten */
+.doc .stapel tbody th { color: var(--text); width: 38%; }
+.doc .stapel thead th { hyphens: manual; white-space: nowrap; }
+@media (max-width: 560px) {
+  .doc .stapel, .doc .stapel tbody, .doc .stapel tr, .doc .stapel tbody th, .doc .stapel td { display: block; width: auto; }
+  .doc .stapel { font-size: 1rem; }
+  .doc .stapel thead { display: none; }
+  .doc .stapel tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .doc .stapel tbody th, .doc .stapel td { padding: 0 0 6px; border: 0; }
+  .doc .stapel td[data-label] { color: var(--muted); }
+  .doc .stapel td[data-label]::before { content: attr(data-label) ": "; }
+}
 
 /* Werkzeugnamen fahren beim Scrollen herein (nur wo der Browser es kann) */
 @supports (animation-timeline: view()) {

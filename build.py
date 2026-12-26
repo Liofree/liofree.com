@@ -20,8 +20,9 @@ GUIDES = {
     "blog_mcp_token_trap": ("mcp-token-trap", "build", "2026-12-13"),
     "blog_ai_or_script": ("ai-or-script", "biz", "2026-12-21"),
     "blog_ai_builder_shuts_down": ("ai-builder-shuts-down", "build", "2026-12-23"),
+    "blog_ai_ready_website": ("ai-ready-website", "biz", "2026-12-26"),
 }
-GEPRUEFT = {"blog_ai_builder_shuts_down", "blog_ai_or_script"}  # aus Quellen recherchiert: "Geprueft am" statt "Getestet am"
+GEPRUEFT = {"blog_ai_builder_shuts_down", "blog_ai_or_script", "blog_ai_ready_website"}  # aus Quellen recherchiert: "Geprueft am" statt "Getestet am"
 PAGES = {"index": "", "guides": "guides/",
          **{name: f"guides/{g[0]}/" for name, g in GUIDES.items()},
          "tools": "tools/", "tools_syncie": "tools/syncie/", "tools_buggie": "tools/buggie/",
@@ -30,6 +31,10 @@ ALT = {"blog/": "guides/", **{f"blog/{g[0]}/": f"guides/{g[0]}/" for g in GUIDES
 ORG = {"@type": "Organization", "@id": SITE + "#org", "name": "Liofree Software", "url": SITE,
        "logo": SITE + "og.png", "slogan": "Quiet tools. Real impact.",
        "founder": {"@id": SITE + "about/#ben"}, "sameAs": ["https://github.com/Liofree", "https://ko-fi.com/liofree"]}
+
+KONTAKT = {"email": "contact@liofree.com", "address": {  # nur im Impressum, dort steht beides sichtbar
+    "@type": "PostalAddress", "streetAddress": "Calle Padre Esteban 29", "postalCode": "38611",
+    "addressLocality": "Granadilla de Abona", "addressRegion": "Santa Cruz de Tenerife", "addressCountry": "ES"}}
 
 
 def person(pre):
@@ -93,6 +98,11 @@ def main():
                 t["ld"] = ld({"@context": "https://schema.org", "@graph": [
                     {"@type": "ProfilePage", "url": t["canonical"], "inLanguage": lang, "mainEntity": {"@id": SITE + "about/#ben"}},
                     person(pre), ORG]})
+            if name == "imprint":
+                sichtbar = t["anschrift"] + t["mail"]
+                assert all(w in sichtbar for k, w in {**KONTAKT, **KONTAKT["address"]}.items()
+                           if k not in ("address", "@type", "addressCountry")), "Strukturdaten weichen vom Impressum ab"
+                t["ld"] = ld({"@context": "https://schema.org", "@graph": [{**ORG, **KONTAKT}, person(pre)]})
             out = R / pre / sub / "index.html"
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(render(tpl.read_text("utf-8"), t), "utf-8", newline="\n")
