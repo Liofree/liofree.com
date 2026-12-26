@@ -12,7 +12,7 @@ R = pathlib.Path(__file__).parent
 SRC = R / "src"
 SITE = "https://liofree.com/"
 LANGS = {"en": "", "de": "de/", "es": "es/"}
-# Anleitungen: Seitenname -> (Pfad unter guides/, Rubrik off|build|biz, getestet am). Texte: title_/desc_/h1_/body_<name>.
+# Anleitungen: Seitenname -> (Pfad unter guides/, Rubrik off|build|biz, Stand). Texte: title_/desc_/h1_/body_<name>.
 GUIDES = {
     "blog_turn_off_ai": ("turn-off-ai", "off", "2026-12-07"),
     "blog_google_without_ai": ("google-without-ai", "off", "2026-12-07"),
@@ -22,8 +22,6 @@ GUIDES = {
     "blog_ai_builder_shuts_down": ("ai-builder-shuts-down", "build", "2026-12-23"),
     "blog_ai_ready_website": ("ai-ready-website", "biz", "2026-12-26"),
 }
-GEPRUEFT = {"blog_ai_builder_shuts_down", "blog_ai_or_script"}  # aus Quellen recherchiert: "Geprueft am" statt "Getestet am"
-STAND = {"blog_ai_ready_website"}  # Einordnung und Meinung: nur "Stand" (Ben 26.12.2026)
 PAGES = {"index": "", "guides": "guides/",
          **{name: f"guides/{g[0]}/" for name, g in GUIDES.items()},
          "tools": "tools/", "tools_syncie": "tools/syncie/", "tools_buggie": "tools/buggie/",
@@ -85,7 +83,7 @@ def main():
             if name in GUIDES:
                 slug, rub, iso = GUIDES[name]
                 t["byline"] = (f'<p class="byline">{t["by"]} <a href="/{pre}about/">Benjamin Bertl</a> · '
-                               f'{t["asof" if name in STAND else "checked" if name in GEPRUEFT else "tested"]} <time datetime="{iso}">{datum(iso, t)}</time></p>')
+                               f'{t["asof"]} <time datetime="{iso}">{datum(iso, t)}</time></p>')
                 t["ld"] = ld({"@context": "https://schema.org", "@graph": [
                     {"@type": "Article", "headline": text(t["h1"]), "description": t["description"], "inLanguage": lang,
                      "datePublished": iso, "dateModified": iso, "url": t["canonical"], "mainEntityOfPage": t["canonical"],
@@ -138,7 +136,7 @@ def llms(texte):
          "Every page also exists in German (/de/) and Spanish (/es/).", ""]
     for rub in ("off", "build", "biz"):
         z += [f"## Guides: {text(t['rub_' + rub])}", ""]
-        z += [f"- [{text(t['h1_' + n])}]({SITE}guides/{g[0]}/): {t['desc_' + n]} {'As of' if n in STAND else 'Checked' if n in GEPRUEFT else 'Tested'} {g[2]}."
+        z += [f"- [{text(t['h1_' + n])}]({SITE}guides/{g[0]}/): {t['desc_' + n]} As of {g[2]}."
               for n, g in GUIDES.items() if g[1] == rub]
         z.append("")
     z += ["## Tools (no AI)", "",
