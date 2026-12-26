@@ -16,7 +16,7 @@
 ## Guides: AI in your business
 
 - [AI agent or just a script? How to tell the difference](https://liofree.com/guides/ai-or-script/): Many “AI automations” are a workflow tool plus one AI call. That’s often fine. Where AI is worth paying for, where a script is better, and how to tell. Checked 2026-12-21.
-- [Is your website AI-ready? What small businesses actually need](https://liofree.com/guides/ai-ready-website/): More and more visitors are AI assistants, not people. What helps them read your site, what is hype (llms.txt), and a short checklist. Checked 2026-12-26.
+- [Is your website AI-ready? What small businesses actually need](https://liofree.com/guides/ai-ready-website/): More and more visitors are AI assistants, not people. What helps them read your site, what is hype (llms.txt), and a short checklist. As of 2026-12-26.
 
 ## Tools (no AI)
 
