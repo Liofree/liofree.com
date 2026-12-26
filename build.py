@@ -131,7 +131,7 @@ def llms(texte):
     """Kurzuebersicht fuer KI-Suchen (llmstxt.org), englisch, Sprachfassungen unter /de/ und /es/."""
     t = {**texte["_"], **texte["en"]}
     z = ["# Liofree", "",
-         "> " + text(t["hero_lead"]) + " Liofree publishes guides, tested or checked against sources, on turning AI off, building with AI and using "
+         "> " + text(t["hero_lead"]) + " Liofree publishes guides on turning AI off, building with AI and using "
          "AI in a small business, and makes small Windows tools that work without AI. Author: Benjamin Bertl. "
          "Every page also exists in German (/de/) and Spanish (/es/).", ""]
     for rub in ("off", "build", "biz"):
